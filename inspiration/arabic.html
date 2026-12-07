@@ -161,7 +161,7 @@ function show(i) {
   $('tasks').innerHTML = N.map(s => '<section class="task" data-sk="' + esc(s.sk) + '"><span class="stg">' + esc(s.st) + '</span><span class="kk">' + esc(s.k) + '</span><h3>' + esc(s.h) + '</h3>' +
     s.t.map(t => '<div class="it"><b>' + esc(t[0]) + '</b>' + t[1].map(l => '<p>' + esc(l) + '</p>').join('') + '</div>').join('') +
     (s.w ? '<div class="why"><b>كيف يعكس هذا اسم «' + esc(b.ar) + '»</b><p>' + esc(s.w) + '</p>' + (s.q ? '<p class="q">«' + esc(s.q) + '»</p>' : '') + '</div>' : '') +
-    '<div class="langs"><a class="main" href="' + esc(s.u) + '">افتح الورقة بالعربية (صفحة ' + AD(s.pg) + ')</a>' + s.tl.map(x => '<a href="' + esc(x[1]) + '">' + esc(x[0]) + '</a>').join('') + '</div></section>').join('');
+    '<div class="langs"><a class="main" href="' + esc(s.u) + '">افتح الأوراق بالعربية (الصفحة ' + AD(s.pg) + ')</a>' + s.tl.map(x => '<a href="' + esc(x[1]) + '">' + esc(x[0]) + '</a>').join('') + '</div></section>').join('');
   $('print').href = b.p;
   paintTick();
   try { history.replaceState(null, '', '#' + b.id); } catch (e) {}
