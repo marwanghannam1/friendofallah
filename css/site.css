@@ -680,3 +680,18 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .insp-tasks-note b { color: var(--gold); }
 .insp-tasks-note a { color: var(--gold); text-underline-offset: 3px; }
 .insp-tasks-note[hidden] { display: none; }
+
+/* Inspiration: every Name as a button, grouped as on /badges (user, 13 Dec 2026) */
+.insp-allnames { margin: 28px 0 8px; border: 1px solid rgba(244,213,141,.28); border-radius: 16px; padding: 0 16px; background: rgba(0,0,0,.16); }
+.insp-allnames summary { cursor: pointer; font-weight: 800; color: var(--parchment); padding: 14px 0; min-height: 48px; display: flex; align-items: center; }
+.insp-allnames[open] summary { border-bottom: 1px solid rgba(244,213,141,.18); }
+.ian-stage { padding: 6px 0 14px; }
+.ian-head { color: var(--c); font-size: 1.2rem; margin: 14px 0 4px; }
+.ian-head span { color: var(--mist); font-size: .7em; font-weight: 700; margin-left: 4px; }
+.ian-group { color: var(--parchment); font-size: .92rem; font-weight: 700; margin: 12px 0 8px; }
+.ian-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ian-chip { min-height: 44px; padding: 6px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: rgba(0,0,0,.2); color: var(--parchment); font: inherit; cursor: pointer; display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; line-height: 1.25; }
+.ian-chip b { color: var(--c); font-weight: 800; font-size: .95rem; }
+.ian-chip small { color: var(--mist); font-size: .78rem; }
+.ian-chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+@media (hover: hover) { .ian-chip:hover { background: color-mix(in srgb, var(--c) 18%, transparent); } }

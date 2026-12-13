@@ -180,6 +180,12 @@
     show(typeof i === "number" && i >= 0 ? i : cur);
     window.scrollTo(0, 0);
   }
+  document.querySelectorAll(".ian-chip").forEach(function (x) {   // the Names list at the foot of the page (user, 13 Dec 2026)
+    x.addEventListener("click", function () {
+      show(+x.getAttribute("data-i"));
+      card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  });
   $("insp-count-btn").addEventListener("click", openList);
   document.querySelectorAll(".insp-back").forEach(function (x) { x.addEventListener("click", function () { closeList(); }); });
 
