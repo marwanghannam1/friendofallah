@@ -695,3 +695,4 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ian-chip small { color: var(--mist); font-size: .78rem; }
 .ian-chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 @media (hover: hover) { .ian-chip:hover { background: color-mix(in srgb, var(--c) 18%, transparent); } }
+.insp-overview { text-align: center; margin: 18px 0 8px; }   /* button under the Names list (user, 14 Dec 2026) */
