@@ -106,14 +106,17 @@
   function fillAyahs(d) {
     var box = $("insp-ayahs-body"); box.innerHTML = "";
     var intro = document.createElement("p"); intro.className = "ia-intro";
-    intro.innerHTML = 'The root <span class="ia-root" lang="ar" dir="rtl"></span> appears <b>' + d.n + "</b> times in the Qur'an. The word from this root is shown in white.";
+    intro.innerHTML = 'The root <span class="ia-root" lang="ar" dir="rtl"></span> appears <b>' + d.n + "</b> times in the Qur'an. Tap a line to read the full ayah; the word from this root is shown in white.";
     intro.querySelector(".ia-root").textContent = d.root; box.appendChild(intro);
     d.forms.forEach(function (f) {
       var h = document.createElement("h4"); h.className = "ia-form";
       h.textContent = f.f + (f.m ? " · " + f.m : "") + " · " + f.x; var c = document.createElement("span"); c.textContent = " " + f.v.length; h.appendChild(c);
       box.appendChild(h);
       f.v.forEach(function (v) {
-        var it = document.createElement("div"); it.className = "ia-item";
+        var it = document.createElement("details"); it.className = "ia-item";   // one-line summary; tap for the full ayah (user, 16 Dec 2026)
+        var sm = document.createElement("summary"), rf = document.createElement("span"), st = document.createElement("span");
+        rf.className = "ia-ref"; rf.textContent = v.k; st.className = "ia-sum"; st.textContent = v.s || v.t;
+        sm.appendChild(rf); sm.appendChild(st); it.appendChild(sm);
         var ar = document.createElement("p"); ar.className = "ia-ar"; ar.lang = "ar"; ar.dir = "rtl";
         v.w.forEach(function (w, i) {
           var sp = document.createElement("span"); sp.textContent = w;
@@ -121,7 +124,6 @@
           ar.appendChild(sp); ar.appendChild(document.createTextNode(" "));
         });
         var en = document.createElement("p"); en.className = "ia-en"; en.textContent = v.t;
-        var ref = document.createElement("cite"); ref.className = "ia-ref"; ref.textContent = v.k; en.appendChild(document.createTextNode(" ")); en.appendChild(ref);
         it.appendChild(ar); it.appendChild(en); box.appendChild(it);
       });
     });

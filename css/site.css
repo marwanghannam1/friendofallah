@@ -700,13 +700,20 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 /* Inspiration: every ayah with the Name's root (user, 16 Dec 2026) */
 .insp-ayahs { margin: 18px 0 0; border: 1px solid rgba(244,213,141,.28); border-radius: 16px; padding: 0 14px; background: rgba(0,0,0,.16); text-align: left; }
 .insp-ayahs[hidden] { display: none; }
-.insp-ayahs summary { cursor: pointer; font-weight: 800; color: var(--parchment); padding: 14px 0; min-height: 48px; display: flex; align-items: center; }
-.insp-ayahs[open] summary { border-bottom: 1px solid rgba(244,213,141,.18); }
+.insp-ayahs > summary { cursor: pointer; font-weight: 800; color: var(--parchment); padding: 14px 0; min-height: 48px; display: flex; align-items: center; }
+.insp-ayahs[open] > summary { border-bottom: 1px solid rgba(244,213,141,.18); }
 .ia-intro { color: var(--mist); font-size: .92rem; margin: 12px 0 4px; }
 .ia-root { font-family: var(--font-arabic); color: var(--gold); font-size: 1.25rem; }
 .ia-form { color: var(--c); font-size: .95rem; margin: 20px 0 6px; }
 .ia-form span { color: var(--mist); font-weight: 700; }
-.ia-item { padding: 12px 0; border-top: 1px solid rgba(244,213,141,.12); }
+.ia-item { border-top: 1px solid rgba(244,213,141,.12); }
+.ia-item summary { cursor: pointer; list-style: none; font-weight: 600; display: flex; gap: 10px; align-items: baseline; padding: 11px 0; min-height: 44px; color: var(--parchment); line-height: 1.45; }
+.ia-item summary::-webkit-details-marker { display: none; }
+.ia-item summary::after { content: "+"; margin-left: auto; color: var(--c); font-weight: 800; padding-left: 8px; }
+.ia-item[open] summary::after { content: "−"; }
+.ia-item[open] { padding-bottom: 12px; }
+.ia-item .ia-ref { flex: none; min-width: 3.4em; color: var(--c); }
+.ia-sum { font-size: .95rem; }
 .ia-ar { font-family: var(--font-arabic); color: var(--gold); font-size: 1.45rem; line-height: 2.1; text-align: right; margin: 0 0 6px; }
 .ia-hl { color: #fff; font-weight: 700; }
 .ia-en { margin: 0; color: var(--parchment); font-size: .95rem; line-height: 1.6; }
