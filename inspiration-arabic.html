@@ -88,6 +88,38 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .row .mb{width:52px;height:52px;flex:none}.row .mb svg{width:100%;height:100%}
 .row .nm{font:700 24px/1.3 Amiri,serif;color:var(--gold)}.row .sm{display:block;font:600 14px/1.4 Tajawal,sans-serif;color:var(--mist)}
 .empty{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--mist)}
+/* every ayah with this root (16 Dec 2026) */
+.ayt{margin-top:18px;border:1px solid rgba(244,213,141,.35);border-radius:14px;background:rgba(0,0,0,.18)}
+.ayt>summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;gap:10px;padding:10px 16px;font:800 18px/1.4 Tajawal,sans-serif;color:var(--gold)}
+.ayt>summary::-webkit-details-marker,.ay-form>summary::-webkit-details-marker,.ay-item>summary::-webkit-details-marker{display:none}
+.ayt>summary::after{content:'+';margin-inline-start:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1a0e;display:grid;place-items:center;font:900 20px/1 Tajawal,sans-serif}
+.ayt[open]>summary::after{content:'−'}
+#aytb{padding:0 16px 14px}
+.ay-intro{margin:0 0 6px}
+.ay-themes{margin:0 0 6px;padding-inline-start:20px}.ay-themes li{margin-bottom:6px}.ay-themes b{color:var(--c);font-family:Tajawal,sans-serif}
+.ay-title{color:#fff;font:900 21px/1.5 Tajawal,sans-serif;margin:18px 0 4px}
+.ay-root{font-family:Amiri,serif;color:var(--gold);font-weight:700;white-space:nowrap}
+.ay-count{color:var(--mist);margin:0 0 10px;font-size:16px}.ay-count b{color:var(--ink)}
+.ay-tip{border:1px dashed var(--c);border-radius:12px;padding:10px 12px;margin:0 0 6px;background:rgba(255,255,255,.04)}.ay-tip b{color:var(--c);font-family:Tajawal,sans-serif}
+.ay-form{border-top:1px solid var(--line)}
+.ay-form>summary{cursor:pointer;list-style:none;padding:12px 0;min-height:48px}
+.ay-fl{display:block;font:800 17px/1.5 Tajawal,sans-serif;color:var(--c)}
+.ay-fl::before{content:'◂ ';font-size:12px}.ay-form[open]>summary .ay-fl::before{content:'▾ '}
+.ay-hint{font:600 13px/1.4 Tajawal,sans-serif;color:var(--mist);white-space:nowrap}
+.ay-form[open]>summary .ay-hint,.ay-item[open] .ay-hint{display:none}
+.ay-fr{display:block;padding-inline-start:1.1em;margin-top:4px;font-size:16px;line-height:1.75}
+.ay-fr>b{color:var(--c);font-family:Tajawal,sans-serif}
+.ay-fg{color:var(--c);font:700 14px/1.6 Tajawal,sans-serif}
+.ay-item{border-top:1px solid var(--line);margin-inline-start:1.1em}
+.ay-item>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:10px 0;min-height:48px}
+.ay-ref{flex:0 0 66px;font:800 13px/1.4 Tajawal,sans-serif;color:var(--c)}
+.ay-sum{flex:1;font-size:16px;line-height:1.7}
+.ay-item>summary::after{content:'+';flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;font:800 18px/1 Tajawal,sans-serif}
+.ay-item[open]>summary::after{content:'−'}
+.ay-ar{font:400 24px/2.1 Amiri,serif;color:var(--gold);margin:0 0 12px}
+.ay-hl{color:#fff}
+.ay-src{color:var(--mist);font-size:13px;margin:12px 0 0}
+.ay-load{color:var(--mist)}
 [hidden]{display:none!important}
 .load{text-align:center;color:var(--mist);padding:60px 0;font-family:Tajawal,sans-serif}
 canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99}
@@ -117,6 +149,7 @@ canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
       </section>
       <div class="btns"><a class="btn w" id="print" href="#">🖨 اطبع الشهادة (PDF بالإنجليزية)</a>
         <button class="btn g" id="copy" type="button">انسخ رابط هذا الاسم</button></div>
+      <details class="ayt" id="ayt" hidden><summary>📖 كل الآيات التي ورد فيها جذر هذا الاسم</summary><div id="aytb"></div></details>
       <p class="small">friendofallah.com</p>
     </article>
   </main>
@@ -163,8 +196,35 @@ function show(i) {
     (s.w ? '<div class="why"><b>كيف يعكس هذا اسم «' + esc(b.ar) + '»</b><p>' + esc(s.w) + '</p>' + (s.q ? '<p class="q">«' + esc(s.q) + '»</p>' : '') + '</div>' : '') +
     '<div class="langs"><a class="main" href="' + esc(s.u) + '">افتح الورقة بالعربية (صفحة ' + AD(s.pg) + ')</a>' + s.tl.map(x => '<a href="' + esc(x[1]) + '">' + esc(x[0]) + '</a>').join('') + '</div></section>').join('');
   $('print').href = b.p;
+  paintAyat(b);
   paintTick();
   try { history.replaceState(null, '', '#' + b.id); } catch (e) {}
+}
+// every ayah with this root (16 Dec 2026). Add a Name here once js/roots/<root>.json and <root>-ar.json exist.
+const ROOTS = {'unlawful-desires-al-kabir': 'kbr', 'remembrance-of-ones-true-abode-ar-rafi': 'rfE'};
+const RC = {};
+const ayN = n => n === 1 ? 'الآية' : n === 2 ? 'الآيتين' : AD(n) + (n <= 10 ? ' آيات' : ' آية');
+function paintAyat(b) { const rt = ROOTS[b.id] || ''; const box = $('ayt'); box.hidden = !rt; box.open = false; box.dataset.rt = rt; $('aytb').innerHTML = ''; }
+$('ayt').addEventListener('toggle', async () => {
+  const box = $('ayt'), rt = box.dataset.rt; if (!box.open || !rt || $('aytb').childElementCount) return;
+  $('aytb').innerHTML = '<p class="ay-load">جارٍ التحميل…</p>';
+  try {
+    if (!RC[rt]) RC[rt] = await Promise.all([fetch('/js/roots/' + rt + '.json').then(r => r.json()), fetch('/js/roots/' + rt + '-ar.json').then(r => r.json())]);
+    if (box.dataset.rt === rt) fillAyat(RC[rt][0], RC[rt][1]);
+  } catch (e) { $('aytb').innerHTML = '<p class="ay-load">تعذّر التحميل، أغلق القائمة وافتحها مرة أخرى.</p>'; }
+});
+function fillAyat(d, A) {
+  let h = '<p class="ay-intro">' + esc(A.intro) + '</p><ul class="ay-themes">' + A.themes.map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
+  h += '<h3 class="ay-title">آيات القرآن من جذر اسم «' + esc(B[cur].ar) + '» <span class="ay-root">' + esc(d.root) + '</span></h3>';
+  h += '<p class="ay-count">ورد هذا الجذر <b>' + AD(d.n) + '</b> مرة في القرآن. الكلمة المشتقة منه مكتوبة باللون الأبيض.</p>';
+  h += '<p class="ay-tip">👇 <b>اضغط على أي سطر لفتحه</b>، ثم اضغط على الآية لقراءتها كاملة.</p>';
+  h += d.forms.map((f, i) => '<details class="ay-form"><summary><span class="ay-fl">' + esc(A.labels[i]) + ' <span class="ay-hint">(اضغط لرؤية ' + ayN(f.v.length) + ')</span></span>' +
+    '<span class="ay-fr"><b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' <small class="ay-fg">(' + esc(A.gram[i]) + ')</small></span></summary>' +
+    f.v.map(v => { const [s, a] = v.k.split(':'), hs = new Set(v.h);
+      return '<details class="ay-item"><summary><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span><span class="ay-sum">' + esc(A.s[v.k] || '') + ' <span class="ay-hint">(اضغط لرؤية الآية)</span></span></summary>' +
+        '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p></details>'; }).join('') + '</details>').join('');
+  h += '<p class="ay-src">قائمة مواضع الجذر من corpus.quran.com، ونص الآيات من Quran.com.</p>';
+  $('aytb').innerHTML = h;
 }
 function paintTick() { const b = B[cur], on = done.has(b.id); $('tick').classList.toggle('on', on); $('tick').setAttribute('aria-checked', on); $('n').textContent = AD(done.size); }
 const pick = () => { let i; do { i = Math.floor(Math.random() * B.length); } while (B.length > 1 && i === cur); return i; };
