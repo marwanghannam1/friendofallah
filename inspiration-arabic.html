@@ -109,11 +109,13 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ay-form[open]>summary .ay-hint,.ay-item[open] .ay-hint{display:none}
 .ay-fr{display:block;padding-inline-start:1.1em;margin-top:4px;font-size:16px;line-height:1.75}
 .ay-fr>b{color:var(--c);font-family:Tajawal,sans-serif}
-.ay-fg{color:var(--c);font:700 14px/1.6 Tajawal,sans-serif}
-.ay-item{border-top:1px solid var(--line);margin-inline-start:1.1em}
-.ay-item>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:10px 0;min-height:48px}
-.ay-ref{flex:0 0 66px;font:800 13px/1.4 Tajawal,sans-serif;color:var(--c)}
-.ay-sum{flex:1;font-size:16px;line-height:1.7}
+.ay-fg{color:var(--c);font:700 14px/1.6 Tajawal,sans-serif;white-space:nowrap}
+.ay-item{border-top:1px solid var(--line)}
+.ay-item>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:8px 0;min-height:48px}
+.ay-txt{flex:1;min-width:0}
+.ay-meta{display:block;line-height:1.5}
+.ay-ref{font:800 13px/1.5 Tajawal,sans-serif;color:var(--c)}
+.ay-sum{display:block;font-size:16px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ay-item>summary::after{content:'+';flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;font:800 18px/1 Tajawal,sans-serif}
 .ay-item[open]>summary::after{content:'−'}
 .ay-ar{font:400 24px/2.1 Amiri,serif;color:var(--gold);margin:0 0 12px}
@@ -201,7 +203,7 @@ function show(i) {
   try { history.replaceState(null, '', '#' + b.id); } catch (e) {}
 }
 // every ayah with this root (16 Dec 2026). Add a Name here once js/roots/<root>.json and <root>-ar.json exist.
-const ROOTS = {'unlawful-desires-al-kabir': 'kbr', 'remembrance-of-ones-true-abode-ar-rafi': 'rfE'};
+const ROOTS = {'unlawful-desires-al-kabir': 'kbr', 'remembrance-of-ones-true-abode-ar-rafi': 'rfE', 'patience-sabr-al-halim': 'Hlm'};
 const RC = {};
 const ayN = n => n === 1 ? 'الآية' : n === 2 ? 'الآيتين' : AD(n) + (n <= 10 ? ' آيات' : ' آية');
 function paintAyat(b) { const rt = ROOTS[b.id] || ''; const box = $('ayt'); box.hidden = !rt; box.open = false; box.dataset.rt = rt; $('aytb').innerHTML = ''; }
@@ -221,7 +223,7 @@ function fillAyat(d, A) {
   h += d.forms.map((f, i) => '<details class="ay-form"><summary><span class="ay-fl">' + esc(A.labels[i]) + ' <span class="ay-hint">(اضغط لرؤية ' + ayN(f.v.length) + ')</span></span>' +
     '<span class="ay-fr"><b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' <small class="ay-fg">(' + esc(A.gram[i]) + ')</small></span></summary>' +
     f.v.map(v => { const [s, a] = v.k.split(':'), hs = new Set(v.h);
-      return '<details class="ay-item"><summary><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span><span class="ay-sum">' + esc(A.s[v.k] || '') + ' <span class="ay-hint">(اضغط لرؤية الآية)</span></span></summary>' +
+      return '<details class="ay-item"><summary><span class="ay-txt"><span class="ay-meta"><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span> <span class="ay-hint">(اضغط لرؤية الآية)</span></span><span class="ay-sum">' + esc(A.s[v.k] || '') + '</span></span></summary>' +
         '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p></details>'; }).join('') + '</details>').join('');
   h += '<p class="ay-src">قائمة مواضع الجذر من corpus.quran.com، ونص الآيات من Quran.com.</p>';
   $('aytb').innerHTML = h;
