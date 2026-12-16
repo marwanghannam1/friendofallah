@@ -122,7 +122,7 @@
     d.forms.forEach(function (f) {
       var fd = el("details", "ia-form"), fs = el("summary");
       // one line: title + (tap to see the ayahs); then the reflection with the word form in brackets (user, 16 Dec 2026)
-      var t1 = el("span", "ia-fl", f.l || f.f);
+      var t1 = el("span", "ia-fl", f.l || (f.m ? f.m.charAt(0).toUpperCase() + f.m.slice(1) : f.f));
       t1.appendChild(document.createTextNode(" ")); t1.appendChild(el("span", "ia-hint", "(tap to see " + (f.v.length === 1 ? "the ayah" : f.v.length + " ayahs") + ")"));
       fs.appendChild(t1);
       var gram = f.f.replace(/\s*\((form [IVX]+)\)/, " $1") + " · " + f.x;
@@ -133,12 +133,13 @@
       fd.appendChild(fs);
       f.v.forEach(function (v) {
         var it = el("details", "ia-item"), sm = el("summary");
-        // one-line Arabic summary above the English summary (user, 16 Dec 2026)
         // corpus.quran.com's own Arabic line for this ayah, root word in white (user, 16 Dec 2026)
         if (v.a && v.a.length) { var sa = el("span", "ia-sa"); sa.lang = "ar"; sa.dir = "rtl";
           v.a.forEach(function (g) { sa.appendChild(el("span", g[1] ? "ia-hl" : "", g[0])); sa.appendChild(document.createTextNode(" ")); }); sm.appendChild(sa); }
         sm.appendChild(el("span", "ia-ref", v.k)); var su = el("span", "ia-sum");
-        su.appendChild(document.createTextNode((v.s || v.t) + " ")); su.appendChild(el("span", "ia-hint", "(tap to see the Arabic)")); sm.appendChild(su); it.appendChild(sm);
+        // corpus.quran.com's own English for the root word (user chose it, 16 Dec 2026)
+        var gl = v.g || v.s || ""; su.appendChild(document.createTextNode(gl.charAt(0).toUpperCase() + gl.slice(1) + " "));
+        su.appendChild(el("span", "ia-hint", "(tap to see the Arabic)")); sm.appendChild(su); it.appendChild(sm);
         var ar = el("p", "ia-ar"); ar.lang = "ar"; ar.dir = "rtl";
         v.w.forEach(function (w, i) { ar.appendChild(el("span", v.h.indexOf(i + 1) >= 0 ? "ia-hl" : "", w)); ar.appendChild(document.createTextNode(" ")); });
         it.appendChild(ar); it.appendChild(el("p", "ia-en", v.t)); fd.appendChild(it);

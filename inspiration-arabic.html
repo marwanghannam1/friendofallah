@@ -220,10 +220,10 @@ function show(i) {
   try { history.replaceState(null, '', '#' + b.id); } catch (e) {}
 }
 // every ayah with this root (16 Dec 2026). Each ayah line is corpus.quran.com's own Arabic line (v.a), not a made-up summary. Add a Name here once js/roots/<root>.json and <root>-ar.json exist.
-const ROOTS = {'unlawful-desires-al-kabir': 'kbr', 'remembrance-of-ones-true-abode-ar-rafi': 'rfE', 'patience-sabr-al-halim': 'Hlm'};
+const ROOTS = {};   // not used any more: each badge has its root in b.rt (16 Dec 2026)
 const RC = {};
 const ayN = n => n === 1 ? 'الآية' : n === 2 ? 'الآيتين' : AD(n) + (n <= 10 ? ' آيات' : ' آية');
-function paintAyat(b) { const rt = ROOTS[b.id] || ''; const box = $('ayt'); box.hidden = !rt; box.open = false; box.dataset.rt = rt; $('aytb').innerHTML = ''; }
+function paintAyat(b) { const rt = b.rt || ''; const box = $('ayt'); box.hidden = !rt; box.open = false; box.dataset.rt = rt; $('aytb').innerHTML = ''; }
 $('ayt').addEventListener('toggle', async () => {
   const box = $('ayt'), rt = box.dataset.rt; if (!box.open || !rt || $('aytb').childElementCount) return;
   $('aytb').innerHTML = '<p class="ay-load">جارٍ التحميل…</p>';
@@ -233,12 +233,12 @@ $('ayt').addEventListener('toggle', async () => {
   } catch (e) { $('aytb').innerHTML = '<p class="ay-load">تعذّر التحميل، أغلق القائمة وافتحها مرة أخرى.</p>'; }
 });
 function fillAyat(d, A) {
-  let h = '<p class="ay-intro">' + esc(A.intro) + '</p><ul class="ay-themes">' + A.themes.map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
+  let h = '<p class="ay-intro">' + esc(A.intro || '') + '</p><ul class="ay-themes">' + (A.themes || []).map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
   h += '<h3 class="ay-title">آيات القرآن من جذر اسم «' + esc(B[cur].ar) + '» <span class="ay-root">' + esc(d.root) + '</span></h3>';
   h += '<p class="ay-count">ورد هذا الجذر <b>' + AD(d.n) + '</b> مرة في القرآن. الكلمة المشتقة منه مكتوبة باللون الأبيض.</p>';
   h += '<p class="ay-tip">👇 <b>اضغط على أي سطر لفتحه</b>، ثم اضغط على الآية لقراءتها كاملة.</p>';
-  h += d.forms.map((f, i) => '<details class="ay-form"><summary><span class="ay-fl">' + esc(A.labels[i]) + ' <span class="ay-hint">(اضغط لرؤية ' + ayN(f.v.length) + ')</span></span>' +
-    '<span class="ay-fr"><b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' <small class="ay-fg">(' + esc(A.gram[i]) + ')</small></span></summary>' +
+  h += d.forms.map((f, i) => '<details class="ay-form"><summary><span class="ay-fl">' + esc((A.labels || [])[i] || (A.gram || [])[i] || '') + ' <span class="ay-hint">(اضغط لرؤية ' + ayN(f.v.length) + ')</span></span>' +
+    '<span class="ay-fr">' + ((A.reflect || [])[i] ? '<b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' ' : '') + '<small class="ay-fg">(' + esc((A.gram || [])[i] || '') + ')</small></span></summary>' +
     f.v.map(v => { const [s, a] = v.k.split(':'), hs = new Set(v.h);
       return '<details class="ay-item"><summary><span class="ay-txt"><span class="ay-meta"><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span> <span class="ay-hint">(اضغط لرؤية الآية)</span></span><span class="ay-sum">' + (v.a || []).map(g => g[1] ? '<span class="ay-hl">' + esc(g[0]) + '</span>' : esc(g[0])).join(' ') + '</span></span></summary>' +
         '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p></details>'; }).join('') + '</details>').join('');
