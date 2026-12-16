@@ -105,30 +105,30 @@
   }
   function fillAyahs(d) {
     var box = $("insp-ayahs-body"); box.innerHTML = "";
-    var intro = document.createElement("p"); intro.className = "ia-intro";
-    intro.innerHTML = 'The root <span class="ia-root" lang="ar" dir="rtl"></span> appears <b>' + d.n + "</b> times in the Qur'an. Tap a line to read the full ayah; the word from this root is shown in white.";
-    intro.querySelector(".ia-root").textContent = d.root; box.appendChild(intro);
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    // overview of every way the root is used (user, 16 Dec 2026)
+    var intro = el("p", "ia-intro"); intro.appendChild(document.createTextNode(d.intro || "")); box.appendChild(intro);
+    var ul = el("ul", "ia-themes");
+    (d.themes || []).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
+    box.appendChild(ul);
+    var cnt = el("p", "ia-count"); cnt.innerHTML = "The root appears <b>" + d.n + "</b> times. Open a way the word is used, tap a line to read the full ayah. The word from this root is shown in white.";
+    box.appendChild(cnt);
+    // one twisty per way the word is used, then one line per ayah, then the full ayah
     d.forms.forEach(function (f) {
-      var h = document.createElement("h4"); h.className = "ia-form";
-      h.textContent = f.f + (f.m ? " · " + f.m : "") + " · " + f.x; var c = document.createElement("span"); c.textContent = " " + f.v.length; h.appendChild(c);
-      box.appendChild(h);
+      var fd = el("details", "ia-form"), fs = el("summary");
+      var t1 = el("span", "ia-fl", f.l || f.f); var t2 = el("span", "ia-fn", f.v.length);
+      var t3 = el("small", "ia-fg", f.f + " · " + f.x);
+      fs.appendChild(t1); fs.appendChild(t2); fs.appendChild(t3); fd.appendChild(fs);
       f.v.forEach(function (v) {
-        var it = document.createElement("details"); it.className = "ia-item";   // one-line summary; tap for the full ayah (user, 16 Dec 2026)
-        var sm = document.createElement("summary"), rf = document.createElement("span"), st = document.createElement("span");
-        rf.className = "ia-ref"; rf.textContent = v.k; st.className = "ia-sum"; st.textContent = v.s || v.t;
-        sm.appendChild(rf); sm.appendChild(st); it.appendChild(sm);
-        var ar = document.createElement("p"); ar.className = "ia-ar"; ar.lang = "ar"; ar.dir = "rtl";
-        v.w.forEach(function (w, i) {
-          var sp = document.createElement("span"); sp.textContent = w;
-          if (v.h.indexOf(i + 1) >= 0) sp.className = "ia-hl";
-          ar.appendChild(sp); ar.appendChild(document.createTextNode(" "));
-        });
-        var en = document.createElement("p"); en.className = "ia-en"; en.textContent = v.t;
-        it.appendChild(ar); it.appendChild(en); box.appendChild(it);
+        var it = el("details", "ia-item"), sm = el("summary");
+        sm.appendChild(el("span", "ia-ref", v.k)); sm.appendChild(el("span", "ia-sum", v.s || v.t)); it.appendChild(sm);
+        var ar = el("p", "ia-ar"); ar.lang = "ar"; ar.dir = "rtl";
+        v.w.forEach(function (w, i) { ar.appendChild(el("span", v.h.indexOf(i + 1) >= 0 ? "ia-hl" : "", w)); ar.appendChild(document.createTextNode(" ")); });
+        it.appendChild(ar); it.appendChild(el("p", "ia-en", v.t)); fd.appendChild(it);
       });
+      box.appendChild(fd);
     });
-    var src = document.createElement("p"); src.className = "ia-src";
-    src.textContent = "Root list from corpus.quran.com. Translation: " + d.tr + "."; box.appendChild(src);
+    box.appendChild(el("p", "ia-src", "Root list from corpus.quran.com. Translation: " + d.tr + "."));
   }
   ay.addEventListener("toggle", function () {
     var rt = ay.getAttribute("data-rt");
