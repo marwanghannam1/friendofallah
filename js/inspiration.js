@@ -93,8 +93,49 @@
     paintTick(b);
     $("insp-print").href = b.p;
     $("insp-print").setAttribute("aria-label", "Print the " + b.tr + " certificate (PDF)");
+    paintAyahs(b);
     try { history.replaceState(null, "", "#" + b.id); } catch (e) {}
   }
+  // Every ayah with this Name's root letters, from corpus.quran.com, loaded when the twisty opens (user, 16 Dec 2026)
+  var ROOTC = {}, ay = $("insp-ayahs");
+  function paintAyahs(b) {
+    ay.open = false; $("insp-ayahs-body").innerHTML = ""; ay.hidden = !b.rt;
+    ay.setAttribute("data-rt", b.rt || "");
+    if (b.rt) $("insp-ayahs-sum").textContent = "📖 Every ayah in the Qur'an with the root of " + b.tr;
+  }
+  function fillAyahs(d) {
+    var box = $("insp-ayahs-body"); box.innerHTML = "";
+    var intro = document.createElement("p"); intro.className = "ia-intro";
+    intro.innerHTML = 'The root <span class="ia-root" lang="ar" dir="rtl"></span> appears <b>' + d.n + "</b> times in the Qur'an. The word from this root is shown in white.";
+    intro.querySelector(".ia-root").textContent = d.root; box.appendChild(intro);
+    d.forms.forEach(function (f) {
+      var h = document.createElement("h4"); h.className = "ia-form";
+      h.textContent = f.f + (f.m ? " · " + f.m : "") + " · " + f.x; var c = document.createElement("span"); c.textContent = " " + f.v.length; h.appendChild(c);
+      box.appendChild(h);
+      f.v.forEach(function (v) {
+        var it = document.createElement("div"); it.className = "ia-item";
+        var ar = document.createElement("p"); ar.className = "ia-ar"; ar.lang = "ar"; ar.dir = "rtl";
+        v.w.forEach(function (w, i) {
+          var sp = document.createElement("span"); sp.textContent = w;
+          if (v.h.indexOf(i + 1) >= 0) sp.className = "ia-hl";
+          ar.appendChild(sp); ar.appendChild(document.createTextNode(" "));
+        });
+        var en = document.createElement("p"); en.className = "ia-en"; en.textContent = v.t;
+        var ref = document.createElement("cite"); ref.className = "ia-ref"; ref.textContent = v.k; en.appendChild(document.createTextNode(" ")); en.appendChild(ref);
+        it.appendChild(ar); it.appendChild(en); box.appendChild(it);
+      });
+    });
+    var src = document.createElement("p"); src.className = "ia-src";
+    src.textContent = "Root list from corpus.quran.com. Translation: " + d.tr + "."; box.appendChild(src);
+  }
+  ay.addEventListener("toggle", function () {
+    var rt = ay.getAttribute("data-rt");
+    if (!ay.open || !rt || $("insp-ayahs-body").childNodes.length) return;
+    if (ROOTC[rt]) return fillAyahs(ROOTC[rt]);
+    $("insp-ayahs-body").textContent = "Loading…";
+    fetch("/js/roots/" + rt + ".json").then(function (r) { return r.json(); }).then(function (d) { ROOTC[rt] = d; if (ay.getAttribute("data-rt") === rt) fillAyahs(d); })
+      .catch(function () { $("insp-ayahs-body").textContent = "Couldn't load the ayahs. Check your connection and try again."; });
+  });
   function langLinks(s) {   // the same sheet in Arabic, Urdu and Bangla
     var sp = document.createElement("span"); sp.className = "it-langs";
     [["English", s.u]].concat(s.tl || []).forEach(function (x) {   // English first, so every language is a clear button

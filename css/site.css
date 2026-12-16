@@ -696,3 +696,19 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ian-chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 @media (hover: hover) { .ian-chip:hover { background: color-mix(in srgb, var(--c) 18%, transparent); } }
 .insp-overview { text-align: center; margin: 18px 0 8px; }   /* button under the Names list (user, 14 Dec 2026) */
+
+/* Inspiration: every ayah with the Name's root (user, 16 Dec 2026) */
+.insp-ayahs { margin: 18px 0 0; border: 1px solid rgba(244,213,141,.28); border-radius: 16px; padding: 0 14px; background: rgba(0,0,0,.16); text-align: left; }
+.insp-ayahs[hidden] { display: none; }
+.insp-ayahs summary { cursor: pointer; font-weight: 800; color: var(--parchment); padding: 14px 0; min-height: 48px; display: flex; align-items: center; }
+.insp-ayahs[open] summary { border-bottom: 1px solid rgba(244,213,141,.18); }
+.ia-intro { color: var(--mist); font-size: .92rem; margin: 12px 0 4px; }
+.ia-root { font-family: var(--font-arabic); color: var(--gold); font-size: 1.25rem; }
+.ia-form { color: var(--c); font-size: .95rem; margin: 20px 0 6px; }
+.ia-form span { color: var(--mist); font-weight: 700; }
+.ia-item { padding: 12px 0; border-top: 1px solid rgba(244,213,141,.12); }
+.ia-ar { font-family: var(--font-arabic); color: var(--gold); font-size: 1.45rem; line-height: 2.1; text-align: right; margin: 0 0 6px; }
+.ia-hl { color: #fff; font-weight: 700; }
+.ia-en { margin: 0; color: var(--parchment); font-size: .95rem; line-height: 1.6; }
+.ia-ref { font-style: normal; font-weight: 800; font-size: .8rem; color: var(--mist); white-space: nowrap; }
+.ia-src { color: var(--mist); font-size: .8rem; margin: 14px 0 14px; }
