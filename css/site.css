@@ -730,3 +730,5 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-fg { grid-column: 1 / -1; color: var(--mist); font-size: .8rem; padding-left: 1.1em; }
 .ia-form[open] { padding-bottom: 8px; }
 .ia-form .ia-item { margin-left: 4px; }
+.ia-fr { grid-column: 1 / -1; color: var(--parchment); font-size: .9rem; line-height: 1.5; padding-left: 1.1em; margin: 2px 0; }
+.ia-fr b { color: var(--c); font-weight: 800; }

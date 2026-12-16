@@ -118,7 +118,9 @@
       var fd = el("details", "ia-form"), fs = el("summary");
       var t1 = el("span", "ia-fl", f.l || f.f); var t2 = el("span", "ia-fn", f.v.length);
       var t3 = el("small", "ia-fg", f.f + " · " + f.x);
-      fs.appendChild(t1); fs.appendChild(t2); fs.appendChild(t3); fd.appendChild(fs);
+      fs.appendChild(t1); fs.appendChild(t2);
+      if (f.r) { var t4 = el("span", "ia-fr"); t4.appendChild(el("b", null, "🌱 In your life: ")); t4.appendChild(document.createTextNode(f.r)); fs.appendChild(t4); }   // (user, 16 Dec 2026)
+      fs.appendChild(t3); fd.appendChild(fs);
       f.v.forEach(function (v) {
         var it = el("details", "ia-item"), sm = el("summary");
         sm.appendChild(el("span", "ia-ref", v.k)); sm.appendChild(el("span", "ia-sum", v.s || v.t)); it.appendChild(sm);
