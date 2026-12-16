@@ -111,7 +111,10 @@
     var ul = el("ul", "ia-themes");
     (d.themes || []).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
     box.appendChild(ul);
-    var cnt = el("p", "ia-count"); cnt.innerHTML = "The root appears <b>" + d.n + "</b> times. Open a way the word is used, tap a line to read the full ayah. The word from this root is shown in white.";
+    var cnt = el("p", "ia-count"); cnt.innerHTML = "The root appears <b>" + d.n + "</b> times. The word from this root is shown in white.";
+    box.appendChild(cnt);
+    // make it obvious every line opens (user, 16 Dec 2026)
+    var tip = el("p", "ia-tip"); tip.innerHTML = "👇 <b>Tap any line below to open it</b>, then tap an ayah to read it in full.";
     box.appendChild(cnt);
     // one twisty per way the word is used, then one line per ayah, then the full ayah
     d.forms.forEach(function (f) {
@@ -120,7 +123,9 @@
       var t3 = el("small", "ia-fg", f.f + " · " + f.x);
       fs.appendChild(t1); fs.appendChild(t2);
       if (f.r) { var t4 = el("span", "ia-fr"); t4.appendChild(el("b", null, "🌱 In your life: ")); t4.appendChild(document.createTextNode(f.r)); fs.appendChild(t4); }   // (user, 16 Dec 2026)
-      fs.appendChild(t3); fd.appendChild(fs);
+      fs.appendChild(t3);
+      var t5 = el("span", "ia-open"); t5.setAttribute("data-n", f.v.length); fs.appendChild(t5);
+      fd.appendChild(fs);
       f.v.forEach(function (v) {
         var it = el("details", "ia-item"), sm = el("summary");
         sm.appendChild(el("span", "ia-ref", v.k)); sm.appendChild(el("span", "ia-sum", v.s || v.t)); it.appendChild(sm);

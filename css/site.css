@@ -707,7 +707,7 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-item { border-top: 1px solid rgba(244,213,141,.12); }
 .ia-item summary { cursor: pointer; list-style: none; font-weight: 600; display: flex; gap: 10px; align-items: baseline; padding: 11px 0; min-height: 44px; color: var(--parchment); line-height: 1.45; }
 .ia-item summary::-webkit-details-marker { display: none; }
-.ia-item summary::after { content: "+"; margin-left: auto; color: var(--c); font-weight: 800; padding-left: 8px; }
+.ia-item summary::after { content: "+"; margin-left: auto; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--c); color: var(--c); font-weight: 800; display: grid; place-items: center; line-height: 1; align-self: center; }
 .ia-item[open] summary::after { content: "−"; }
 .ia-item[open] { padding-bottom: 12px; }
 .ia-item .ia-ref { flex: none; min-width: 3.4em; color: var(--c); }
@@ -732,3 +732,10 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-form .ia-item { margin-left: 4px; }
 .ia-fr { grid-column: 1 / -1; color: var(--parchment); font-size: .9rem; line-height: 1.5; padding-left: 1.1em; margin: 2px 0; }
 .ia-fr b { color: var(--c); font-weight: 800; }
+.ia-tip { margin: 6px 0 12px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); color: var(--parchment); font-size: .95rem; }
+.ia-tip b { color: var(--c); }
+.ia-open { grid-column: 1 / -1; justify-self: start; margin: 8px 0 0 1.1em; padding: 6px 14px; border-radius: 99px; border: 1.5px solid var(--c); color: var(--c); font-weight: 800; font-size: .85rem; }
+.ia-open::before { content: "Tap to see the " attr(data-n) " ayahs ▾"; }
+.ia-open[data-n="1"]::before { content: "Tap to see the ayah ▾"; }
+.ia-form[open] .ia-open::before { content: "Close ▴"; }
+@media (hover: hover) { .ia-form > summary:hover .ia-open, .ia-item summary:hover::after { background: color-mix(in srgb, var(--c) 18%, transparent); } }
