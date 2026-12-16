@@ -111,11 +111,13 @@
     var ul = el("ul", "ia-themes");
     (d.themes || []).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
     box.appendChild(ul);
+    // bold white title, then the count, then how to use it (user, 16 Dec 2026)
+    var hd = el("h3", "ia-title", "The Qur'anic ayahs of "); hd.appendChild(el("span", "ia-nowrap", B[cur] ? B[cur].tr : "this Name"));
+    hd.appendChild(document.createTextNode(" ")); hd.appendChild(el("span", "ia-title-ar", d.root)); box.appendChild(hd);
     var cnt = el("p", "ia-count"); cnt.innerHTML = "The root appears <b>" + d.n + "</b> times. The word from this root is shown in white.";
     box.appendChild(cnt);
-    // make it obvious every line opens (user, 16 Dec 2026)
     var tip = el("p", "ia-tip"); tip.innerHTML = "👇 <b>Tap any line below to open it</b>, then tap an ayah to read it in full.";
-    box.appendChild(cnt);
+    box.appendChild(tip);
     // one twisty per way the word is used, then one line per ayah, then the full ayah
     d.forms.forEach(function (f) {
       var fd = el("details", "ia-form"), fs = el("summary");

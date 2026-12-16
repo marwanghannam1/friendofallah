@@ -727,7 +727,7 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-fl { color: var(--c); font-weight: 800; }
 .ia-fl::before { content: "▸ "; } .ia-form[open] .ia-fl::before { content: "▾ "; }
 .ia-fn { color: var(--parchment); font-weight: 800; background: rgba(255,255,255,.07); border-radius: 99px; padding: 0 10px; align-self: start; }
-.ia-fg { color: var(--mist); font-size: .8rem; white-space: nowrap; }
+.ia-fg { color: var(--c); font-weight: 700; font-size: .8rem; white-space: nowrap; }
 .ia-form[open] { padding-bottom: 8px; }
 .ia-form .ia-item { margin-left: 4px; }
 .ia-fr { display: block; color: var(--parchment); font-size: .9rem; line-height: 1.5; padding-left: 1.1em; margin: 4px 0 0; }
@@ -745,3 +745,6 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-form .ia-fl { font-size: .92rem; line-height: 1.35; }
 .ia-form .ia-fl .ia-hint { font-size: .7rem; }
 @media (min-width: 25rem) { .ia-form .ia-fl { font-size: .98rem; } .ia-form .ia-fl .ia-hint { font-size: .74rem; } }
+.ia-title { color: #fff; font-weight: 900; font-size: 1.2rem; margin: 18px 0 6px; line-height: 1.35; }
+.ia-title-ar { font-family: var(--font-arabic); color: var(--gold); font-weight: 700; white-space: nowrap; }
+.ia-nowrap { white-space: nowrap; }
