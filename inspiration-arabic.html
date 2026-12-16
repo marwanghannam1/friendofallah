@@ -115,7 +115,7 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ay-txt{flex:1;min-width:0}
 .ay-meta{display:block;line-height:1.5}
 .ay-ref{font:800 13px/1.5 Tajawal,sans-serif;color:var(--c)}
-.ay-sum{display:block;font-size:16px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ay-sum{display:block;font:400 19px/1.8 Amiri,serif;color:var(--gold)}
 .ay-item>summary::after{content:'+';flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;font:800 18px/1 Tajawal,sans-serif}
 .ay-item[open]>summary::after{content:'−'}
 .ay-ar{font:400 24px/2.1 Amiri,serif;color:var(--gold);margin:0 0 12px}
@@ -202,7 +202,7 @@ function show(i) {
   paintTick();
   try { history.replaceState(null, '', '#' + b.id); } catch (e) {}
 }
-// every ayah with this root (16 Dec 2026). Add a Name here once js/roots/<root>.json and <root>-ar.json exist.
+// every ayah with this root (16 Dec 2026). Each ayah line is corpus.quran.com's own Arabic line (v.a), not a made-up summary. Add a Name here once js/roots/<root>.json and <root>-ar.json exist.
 const ROOTS = {'unlawful-desires-al-kabir': 'kbr', 'remembrance-of-ones-true-abode-ar-rafi': 'rfE', 'patience-sabr-al-halim': 'Hlm'};
 const RC = {};
 const ayN = n => n === 1 ? 'الآية' : n === 2 ? 'الآيتين' : AD(n) + (n <= 10 ? ' آيات' : ' آية');
@@ -223,7 +223,7 @@ function fillAyat(d, A) {
   h += d.forms.map((f, i) => '<details class="ay-form"><summary><span class="ay-fl">' + esc(A.labels[i]) + ' <span class="ay-hint">(اضغط لرؤية ' + ayN(f.v.length) + ')</span></span>' +
     '<span class="ay-fr"><b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' <small class="ay-fg">(' + esc(A.gram[i]) + ')</small></span></summary>' +
     f.v.map(v => { const [s, a] = v.k.split(':'), hs = new Set(v.h);
-      return '<details class="ay-item"><summary><span class="ay-txt"><span class="ay-meta"><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span> <span class="ay-hint">(اضغط لرؤية الآية)</span></span><span class="ay-sum">' + esc(A.s[v.k] || '') + '</span></span></summary>' +
+      return '<details class="ay-item"><summary><span class="ay-txt"><span class="ay-meta"><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span> <span class="ay-hint">(اضغط لرؤية الآية)</span></span><span class="ay-sum">' + (v.a || []).map(g => g[1] ? '<span class="ay-hl">' + esc(g[0]) + '</span>' : esc(g[0])).join(' ') + '</span></span></summary>' +
         '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p></details>'; }).join('') + '</details>').join('');
   h += '<p class="ay-src">قائمة مواضع الجذر من corpus.quran.com، ونص الآيات من Quran.com.</p>';
   $('aytb').innerHTML = h;

@@ -748,6 +748,7 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-title { color: #fff; font-weight: 900; font-size: 1.2rem; margin: 18px 0 6px; line-height: 1.35; }
 .ia-title-ar { font-family: var(--font-arabic); color: var(--gold); font-weight: 700; white-space: nowrap; }
 .ia-nowrap { white-space: nowrap; }
-/* one-line Arabic summary above each English ayah summary (16 Dec 2026) */
+/* corpus.quran.com Arabic line above each English ayah summary (16 Dec 2026) */
+.ia-item summary { flex-wrap: wrap; }
 .ia-item .ia-sum { flex: 1; min-width: 0; }
-.ia-sa { display: block; font-family: var(--font-arabic); font-weight: 700; font-size: .92rem; line-height: 1.7; color: var(--gold); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ia-sa { flex: 0 0 100%; font-family: var(--font-arabic); font-weight: 400; font-size: 1.15rem; line-height: 1.8; color: var(--gold); text-align: right; }
