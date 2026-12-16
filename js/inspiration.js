@@ -133,10 +133,10 @@
       fd.appendChild(fs);
       f.v.forEach(function (v) {
         var it = el("details", "ia-item"), sm = el("summary");
-        // ref + hint on a small line, then a one-line summary (user, 16 Dec 2026)
-        var tx = el("span", "ia-txt"), mt = el("span", "ia-meta");
-        mt.appendChild(el("span", "ia-ref", v.k)); mt.appendChild(document.createTextNode(" ")); mt.appendChild(el("span", "ia-hint", "(tap to see the Arabic)"));
-        tx.appendChild(mt); tx.appendChild(el("span", "ia-sum", v.s || v.t)); sm.appendChild(tx); it.appendChild(sm);
+        // one-line Arabic summary above the English summary (user, 16 Dec 2026)
+        sm.appendChild(el("span", "ia-ref", v.k)); var su = el("span", "ia-sum");
+        if (v.a) { var sa = el("span", "ia-sa", v.a); sa.lang = "ar"; sa.dir = "rtl"; su.appendChild(sa); }
+        su.appendChild(document.createTextNode((v.s || v.t) + " ")); su.appendChild(el("span", "ia-hint", "(tap to see the Arabic)")); sm.appendChild(su); it.appendChild(sm);
         var ar = el("p", "ia-ar"); ar.lang = "ar"; ar.dir = "rtl";
         v.w.forEach(function (w, i) { ar.appendChild(el("span", v.h.indexOf(i + 1) >= 0 ? "ia-hl" : "", w)); ar.appendChild(document.createTextNode(" ")); });
         it.appendChild(ar); it.appendChild(el("p", "ia-en", v.t)); fd.appendChild(it);
