@@ -122,6 +122,21 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ay-hl{color:#fff}
 .ay-src{color:var(--mist);font-size:13px;margin:12px 0 0}
 .ay-load{color:var(--mist)}
+/* all Names by stage, as on the English page (16 Dec 2026) */
+.ian{margin:6px 0 10px;border:1px solid rgba(244,213,141,.28);border-radius:16px;padding:0 16px;background:rgba(0,0,0,.16)}
+.ian>summary{cursor:pointer;list-style:none;font:800 17px/1.4 Tajawal,sans-serif;color:var(--ink);padding:14px 0;min-height:48px;display:flex;align-items:center;gap:10px}
+.ian>summary::-webkit-details-marker{display:none}
+.ian>summary::after{content:'+';margin-inline-start:auto;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font:900 18px/1 Tajawal,sans-serif}
+.ian[open]>summary::after{content:'−'}.ian[open]>summary{border-bottom:1px solid rgba(244,213,141,.18)}
+.ian-stage{--c:var(--gold);padding:6px 0 14px}
+.ian-stage[data-sk=body]{--c:var(--body)}.ian-stage[data-sk=mind]{--c:var(--mind)}.ian-stage[data-sk=heart]{--c:var(--heart)}.ian-stage[data-sk=nafs]{--c:var(--nafs)}.ian-stage[data-sk=steps]{--c:var(--steps)}
+.ian-head{color:var(--c);font:800 20px/1.4 Tajawal,sans-serif;margin:14px 0 4px}.ian-head span{color:var(--mist);font-size:.7em;margin-inline-start:6px;white-space:nowrap;display:inline-block}
+.ian-group{color:var(--ink);font:700 15px/1.5 Tajawal,sans-serif;margin:12px 0 8px}
+.ian-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ian-chip{min-height:44px;padding:4px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:rgba(0,0,0,.2);color:var(--c);font:700 22px/1.4 Amiri,serif;cursor:pointer}
+.ian-chip:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+@media (hover:hover){.ian-chip:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}}
+.ian-ov{text-align:center;margin:14px 0 30px}.ian-ov .btn{display:inline-flex}
 [hidden]{display:none!important}
 .load{text-align:center;color:var(--mist);padding:60px 0;font-family:Tajawal,sans-serif}
 canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99}
@@ -154,6 +169,8 @@ canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
       <details class="ayt" id="ayt" hidden><summary>📖 كل الآيات التي ورد فيها جذر هذا الاسم</summary><div id="aytb"></div></details>
       <p class="small">friendofallah.com</p>
     </article>
+    <details class="ian" id="ian"><summary id="iansum">تصفّح جميع الأسماء حسب المرحلة</summary><div id="ianb"></div></details>
+    <p class="ian-ov"><a class="btn w" href="/overview" lang="ar">النظرة الشاملة على البرنامج (بالإنجليزية)</a></p>
   </main>
   <section class="list" id="list" hidden>
     <button class="btn g back" type="button">→ العودة إلى الإلهام</button>
@@ -228,6 +245,22 @@ function fillAyat(d, A) {
   h += '<p class="ay-src">قائمة مواضع الجذر من corpus.quran.com، ونص الآيات من Quran.com.</p>';
   $('aytb').innerHTML = h;
 }
+// every Name as a button, grouped by stage and group as on the English page (16 Dec 2026)
+const STG = [['steps', 'الخطوات الثلاث البسيطة', 'كل يوم'], ['body', 'المرحلة ١: الجسد', 'الأيام ١–٧'], ['mind', 'المرحلة ٢: العقل', 'الأيام ٨–١٣'], ['heart', 'المرحلة ٣: القلب', 'الأيام ١٤–٣١'], ['nafs', 'المرحلة ٤: النفس', 'الأيام ٣٢–٣٩'], ['khalwa', 'اليوم ٤٠: الخلوة', 'اليوم الأخير']];
+function buildAll() {
+  $('iansum').textContent = 'تصفّح جميع الأسماء (' + AD(B.length) + ') حسب المرحلة';
+  let h = '';
+  STG.forEach(([sk, name, days]) => {
+    const idx = B.map((b, i) => i).filter(i => B[i].sk === sk); if (!idx.length) return;
+    h += '<section class="ian-stage" data-sk="' + sk + '"><h3 class="ian-head">' + esc(name) + ' <span>(' + esc(days) + '، ' + AD(idx.length) + ' ' + (idx.length <= 10 && idx.length >= 3 ? 'أسماء' : 'اسمًا') + ')</span></h3>';
+    let g = null;
+    idx.forEach(i => { if (B[i].g !== g) { if (g !== null) h += '</div>'; g = B[i].g; h += '<h4 class="ian-group">' + esc(g || '') + '</h4><div class="ian-chips">'; }
+      h += '<button type="button" class="ian-chip" data-i="' + i + '">' + esc(B[i].ar) + '</button>'; });
+    h += '</div></section>';
+  });
+  $('ianb').innerHTML = h;
+}
+$('ianb').addEventListener('click', e => { const c = e.target.closest('.ian-chip'); if (!c) return; closeList(); show(+c.dataset.i); $('card').className = 'card landed'; $('card').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
 function paintTick() { const b = B[cur], on = done.has(b.id); $('tick').classList.toggle('on', on); $('tick').setAttribute('aria-checked', on); $('n').textContent = AD(done.size); }
 const pick = () => { let i; do { i = Math.floor(Math.random() * B.length); } while (B.length > 1 && i === cur); return i; };
 $('go').addEventListener('click', () => {
@@ -283,7 +316,7 @@ function route() {
 }
 fetch('/js/inspiration-arabic.json').then(r => r.json()).then(j => {
   D = j; B = j.badges; const ids = new Set(B.map(b => b.id)); done = new Set(load().filter(x => ids.has(x)));
-  $('load').hidden = true; $('main').hidden = false; route();
+  $('load').hidden = true; $('main').hidden = false; buildAll(); route();
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== (B[cur] || {}).id && h !== 'reflected') route(); });
 }).catch(() => { $('load').textContent = 'تعذّر تحميل البيانات. أعد تحميل الصفحة.'; });
 }
