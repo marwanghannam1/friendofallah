@@ -119,16 +119,19 @@
     // one twisty per way the word is used, then one line per ayah, then the full ayah
     d.forms.forEach(function (f) {
       var fd = el("details", "ia-form"), fs = el("summary");
-      var t1 = el("span", "ia-fl", f.l || f.f); var t2 = el("span", "ia-fn", f.v.length);
-      var t3 = el("small", "ia-fg", f.f + " · " + f.x);
-      fs.appendChild(t1); fs.appendChild(t2);
-      if (f.r) { var t4 = el("span", "ia-fr"); t4.appendChild(el("b", null, "🌱 In your life: ")); t4.appendChild(document.createTextNode(f.r)); fs.appendChild(t4); }   // (user, 16 Dec 2026)
-      fs.appendChild(t3);
-      var t5 = el("span", "ia-open"); t5.setAttribute("data-n", f.v.length); fs.appendChild(t5);
+      // one line: title + (tap to see the ayahs); then the reflection with the word form in brackets (user, 16 Dec 2026)
+      var t1 = el("span", "ia-fl", f.l || f.f);
+      t1.appendChild(document.createTextNode(" ")); t1.appendChild(el("span", "ia-hint", "(tap to see " + (f.v.length === 1 ? "the ayah" : f.v.length + " ayahs") + ")"));
+      fs.appendChild(t1);
+      var gram = f.f.replace(/\s*\((form [IVX]+)\)/, " $1") + " · " + f.x;
+      var t4 = el("span", "ia-fr");
+      if (f.r) { t4.appendChild(el("b", null, "🌱 In your life: ")); t4.appendChild(document.createTextNode(f.r + " ")); }
+      t4.appendChild(el("small", "ia-fg", "(" + gram + ")"));
+      fs.appendChild(t4);
       fd.appendChild(fs);
       f.v.forEach(function (v) {
         var it = el("details", "ia-item"), sm = el("summary");
-        sm.appendChild(el("span", "ia-ref", v.k)); sm.appendChild(el("span", "ia-sum", v.s || v.t)); it.appendChild(sm);
+        sm.appendChild(el("span", "ia-ref", v.k)); var su = el("span", "ia-sum", (v.s || v.t) + " "); su.appendChild(el("span", "ia-hint", "(tap to see the Arabic)")); sm.appendChild(su); it.appendChild(sm);   // (user, 16 Dec 2026)
         var ar = el("p", "ia-ar"); ar.lang = "ar"; ar.dir = "rtl";
         v.w.forEach(function (w, i) { ar.appendChild(el("span", v.h.indexOf(i + 1) >= 0 ? "ia-hl" : "", w)); ar.appendChild(document.createTextNode(" ")); });
         it.appendChild(ar); it.appendChild(el("p", "ia-en", v.t)); fd.appendChild(it);

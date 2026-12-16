@@ -722,15 +722,15 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-themes b { color: var(--c); }
 .ia-count { color: var(--mist); font-size: .88rem; margin: 10px 0 8px; }
 .ia-form { border-top: 1px solid rgba(244,213,141,.18); }
-.ia-form > summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 0; min-height: 48px; }
+.ia-form > summary { cursor: pointer; list-style: none; display: block; padding: 12px 0; min-height: 48px; }
 .ia-form > summary::-webkit-details-marker { display: none; }
 .ia-fl { color: var(--c); font-weight: 800; }
 .ia-fl::before { content: "▸ "; } .ia-form[open] .ia-fl::before { content: "▾ "; }
 .ia-fn { color: var(--parchment); font-weight: 800; background: rgba(255,255,255,.07); border-radius: 99px; padding: 0 10px; align-self: start; }
-.ia-fg { grid-column: 1 / -1; color: var(--mist); font-size: .8rem; padding-left: 1.1em; }
+.ia-fg { color: var(--mist); font-size: .8rem; white-space: nowrap; }
 .ia-form[open] { padding-bottom: 8px; }
 .ia-form .ia-item { margin-left: 4px; }
-.ia-fr { grid-column: 1 / -1; color: var(--parchment); font-size: .9rem; line-height: 1.5; padding-left: 1.1em; margin: 2px 0; }
+.ia-fr { display: block; color: var(--parchment); font-size: .9rem; line-height: 1.5; padding-left: 1.1em; margin: 4px 0 0; }
 .ia-fr b { color: var(--c); font-weight: 800; }
 .ia-tip { margin: 6px 0 12px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 16%, transparent); border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); color: var(--parchment); font-size: .95rem; }
 .ia-tip b { color: var(--c); }
@@ -739,3 +739,9 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-open[data-n="1"]::before { content: "Tap to see the ayah ▾"; }
 .ia-form[open] .ia-open::before { content: "Close ▴"; }
 @media (hover: hover) { .ia-form > summary:hover .ia-open, .ia-item summary:hover::after { background: color-mix(in srgb, var(--c) 18%, transparent); } }
+.ia-hint { color: var(--mist); font-weight: 600; font-size: .74rem; white-space: nowrap; letter-spacing: 0; }
+.ia-form[open] > summary .ia-hint, .ia-item[open] .ia-hint { display: none; }
+.ia-fl { display: block; }
+.ia-form .ia-fl { font-size: .92rem; line-height: 1.35; }
+.ia-form .ia-fl .ia-hint { font-size: .7rem; }
+@media (min-width: 25rem) { .ia-form .ia-fl { font-size: .98rem; } .ia-form .ia-fl .ia-hint { font-size: .74rem; } }
