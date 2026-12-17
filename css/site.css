@@ -758,3 +758,8 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
   border: 1.5px solid var(--c); background: transparent; color: var(--c); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
 .ia-copy.ok { background: var(--c); color: #1a1410; }
 .ia-copy:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+
+/* "Every ayah in the Qur'an with the root of …" bar: white with black text (user, 17 Dec 2026) */
+.insp-ayahs > summary { background: #fff; color: #111; margin: 0 -14px; padding: 14px; border-radius: 15px; }
+.insp-ayahs[open] > summary { border-radius: 15px 15px 0 0; border-bottom: 0; margin-bottom: 4px; }
+.insp-ayahs > summary:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
