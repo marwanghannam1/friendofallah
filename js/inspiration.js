@@ -103,11 +103,24 @@
     ay.setAttribute("data-rt", b.rt || "");
     if (b.rt) $("insp-ayahs-sum").textContent = "📖 Every ayah in the Qur'an with the root of " + b.tr;
   }
+  // copy text to the clipboard, with a fallback for older phones (17 Dec 2026)
+  function iaCopy(txt, done) {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, function () { iaCopyOld(txt); done(); }); }
+    else { iaCopyOld(txt); done(); }
+  }
+  function iaCopyOld(txt) {
+    var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+
   function fillAyahs(d) {
     var box = $("insp-ayahs-body"); box.innerHTML = "";
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     // overview of every way the root is used (user, 16 Dec 2026)
-    var intro = el("p", "ia-intro"); intro.appendChild(document.createTextNode(d.intro || "")); box.appendChild(intro);
+    // how many times the root appears, inside the opening sentence (user, 17 Dec 2026)
+    var times = d.n === 1 ? "once" : d.n === 2 ? "twice" : d.n + " times";
+    var introTxt = (d.intro || "").replace(/^(The root [^A-Za-z]+?)( is | means )/, "$1, which appears " + times + " in the Qur'an,$2");
+    var intro = el("p", "ia-intro"); intro.appendChild(document.createTextNode(introTxt)); box.appendChild(intro);
     var ul = el("ul", "ia-themes");
     (d.themes || []).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
     box.appendChild(ul);
@@ -142,7 +155,16 @@
         su.appendChild(el("span", "ia-hint", "(tap to see the Arabic)")); sm.appendChild(su); it.appendChild(sm);
         var ar = el("p", "ia-ar"); ar.lang = "ar"; ar.dir = "rtl";
         v.w.forEach(function (w, i) { ar.appendChild(el("span", v.h.indexOf(i + 1) >= 0 ? "ia-hl" : "", w)); ar.appendChild(document.createTextNode(" ")); });
-        it.appendChild(ar); it.appendChild(el("p", "ia-en", v.t)); fd.appendChild(it);
+        it.appendChild(ar); it.appendChild(el("p", "ia-en", v.t));
+        // copy button: ayah in Arabic and English (user, 17 Dec 2026)
+        var cp = el("button", "ia-copy"); cp.type = "button"; cp.setAttribute("aria-label", "Copy ayah " + v.k + " in Arabic and English");
+        cp.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy ayah</span>';
+        cp.addEventListener("click", function () {
+          var txt = v.w.join(" ") + " \uFD3F" + v.k.split(":")[1] + "\uFD3E\n" + v.t + "\n(Qur'an " + v.k + ", Saheeh International)";
+          iaCopy(txt, function () { var s = cp.querySelector("span"); s.textContent = "Copied \u2713"; cp.classList.add("ok");
+            setTimeout(function () { s.textContent = "Copy ayah"; cp.classList.remove("ok"); }, 2000); });
+        });
+        it.appendChild(cp); fd.appendChild(it);
       });
       box.appendChild(fd);
     });

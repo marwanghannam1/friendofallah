@@ -118,6 +118,7 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ay-sum{display:block;font:400 19px/1.8 Amiri,serif;color:var(--gold)}
 .ay-item>summary::after{content:'+';flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;font:800 18px/1 Tajawal,sans-serif}
 .ay-item[open]>summary::after{content:'−'}
+.ay-copy{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:0 16px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--c);font:700 16px Tajawal,sans-serif;cursor:pointer}.ay-copy.ok{background:var(--c);color:#1a1410}.ay-copy:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 .ay-ar{font:400 24px/2.1 Amiri,serif;color:var(--gold);margin:0 0 12px}
 .ay-hl{color:#fff}
 .ay-src{color:var(--mist);font-size:13px;margin:12px 0 0}
@@ -232,8 +233,21 @@ $('ayt').addEventListener('toggle', async () => {
     if (box.dataset.rt === rt) fillAyat(RC[rt][0], RC[rt][1]);
   } catch (e) { $('aytb').innerHTML = '<p class="ay-load">تعذّر التحميل، أغلق القائمة وافتحها مرة أخرى.</p>'; }
 });
+// copy-ayah buttons: Arabic + English (Saheeh International), 17 Dec 2026
+const AYV = {};
+function ayCopyText(k) { const v = AYV[k]; if (!v) return ''; const s = k.split(':');
+  return v.w.join(' ') + ' \uFD3F' + AD(+s[1]) + '\uFD3E\n' + v.t + '\n(' + (AYSN[s[0]] ? 'سورة ' + AYSN[s[0]] + ' ' + AD(+s[1]) + ' · ' : '') + "Qur'an " + k + ', Saheeh International)'; }
+let AYSN = {};
+document.addEventListener('click', e => { const b = e.target.closest('.ay-copy'); if (!b) return;
+  const txt = ayCopyText(b.dataset.k); const done = () => { const s = b.querySelector('span'); s.textContent = 'تم النسخ ✓'; b.classList.add('ok'); setTimeout(() => { s.textContent = 'نسخ الآية'; b.classList.remove('ok'); }, 2000); };
+  const old = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, () => { old(); done(); }); else { old(); done(); } });
+
 function fillAyat(d, A) {
-  let h = '<p class="ay-intro">' + esc(A.intro || '') + '</p><ul class="ay-themes">' + (A.themes || []).map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
+  const times = d.n === 1 ? 'مرة واحدة' : d.n === 2 ? 'مرتين' : AD(d.n) + (d.n % 100 >= 3 && d.n % 100 <= 10 ? ' مرات' : ' مرة');
+  const introTxt = (A.intro || '').replace(/^(يدور الجذر «[^»]+»)/, '$1، الذي ورد في القرآن ' + times + '،');   // count in the opening sentence (17 Dec 2026)
+  AYSN = A.sn || {}; d.forms.forEach(f => f.v.forEach(v => { AYV[v.k] = v; }));
+  let h = '<p class="ay-intro">' + esc(introTxt) + '</p><ul class="ay-themes">' + (A.themes || []).map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
   h += '<h3 class="ay-title">آيات القرآن من جذر اسم «' + esc(B[cur].ar) + '» <span class="ay-root">' + esc(d.root) + '</span></h3>';
   h += '<p class="ay-count">ورد هذا الجذر <b>' + AD(d.n) + '</b> مرة في القرآن. الكلمة المشتقة منه مكتوبة باللون الأبيض.</p>';
   h += '<p class="ay-tip">👇 <b>اضغط على أي سطر لفتحه</b>، ثم اضغط على الآية لقراءتها كاملة.</p>';
@@ -241,7 +255,7 @@ function fillAyat(d, A) {
     '<span class="ay-fr">' + ((A.reflect || [])[i] ? '<b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' ' : '') + '<small class="ay-fg">(' + esc((A.gram || [])[i] || '') + ')</small></span></summary>' +
     f.v.map(v => { const [s, a] = v.k.split(':'), hs = new Set(v.h);
       return '<details class="ay-item"><summary><span class="ay-txt"><span class="ay-meta"><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span> <span class="ay-hint">(اضغط لرؤية الآية)</span></span><span class="ay-sum">' + (v.a || []).map(g => g[1] ? '<span class="ay-hl">' + esc(g[0]) + '</span>' : esc(g[0])).join(' ') + '</span></span></summary>' +
-        '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p></details>'; }).join('') + '</details>').join('');
+        '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p><button type="button" class="ay-copy" data-k="' + esc(v.k) + '" aria-label="نسخ الآية بالعربية والإنجليزية"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1\"/></svg><span>نسخ الآية</span></button></details>'; }).join('') + '</details>').join('');
   h += '<p class="ay-src">قائمة مواضع الجذر من corpus.quran.com، ونص الآيات من Quran.com.</p>';
   $('aytb').innerHTML = h;
 }
