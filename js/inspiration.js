@@ -102,6 +102,22 @@
     ay.open = false; $("insp-ayahs-body").innerHTML = ""; ay.hidden = !b.rt;
     ay.setAttribute("data-rt", b.rt || "");
     if (b.rt) $("insp-ayahs-sum").textContent = "📖 Every ayah in the Qur'an with the root of " + b.tr;
+    // the root's opening paragraph (letters, times in the Qur'an, ways it is used) shown in a box, no tap needed (user, 18 Dec 2026)
+    var rb = $("insp-root"); rb.innerHTML = ""; rb.hidden = true;
+    var rt = b.rt; if (!rt) return;
+    var put = function (d) { if (ay.getAttribute("data-rt") === rt) fillRoot(d); };
+    if (ROOTC[rt]) return put(ROOTC[rt]);
+    fetch("/js/roots/" + rt + ".json").then(function (r) { return r.json(); }).then(function (d) { ROOTC[rt] = d; put(d); }).catch(function () {});
+  }
+  function fillRoot(d) {
+    var rb = $("insp-root"); rb.innerHTML = "";
+    var times = d.n === 1 ? "once" : d.n === 2 ? "twice" : d.n + " times";
+    var p = document.createElement("p"); p.className = "ia-intro";
+    p.textContent = (d.intro || "").replace(/^(The root [^A-Za-z]+?)( is | means )/, "$1, which appears " + times + " in the Qur'an,$2");
+    rb.appendChild(p);
+    var ul = document.createElement("ul"); ul.className = "ia-themes";
+    (d.themes || []).forEach(function (x) { var li = document.createElement("li"), bb = document.createElement("b"); bb.textContent = x[0]; li.appendChild(bb); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
+    rb.appendChild(ul); rb.hidden = false;
   }
   // copy text to the clipboard, with a fallback for older phones (17 Dec 2026)
   function iaCopy(txt, done) {
@@ -116,14 +132,7 @@
   function fillAyahs(d) {
     var box = $("insp-ayahs-body"); box.innerHTML = "";
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-    // overview of every way the root is used (user, 16 Dec 2026)
-    // how many times the root appears, inside the opening sentence (user, 17 Dec 2026)
-    var times = d.n === 1 ? "once" : d.n === 2 ? "twice" : d.n + " times";
-    var introTxt = (d.intro || "").replace(/^(The root [^A-Za-z]+?)( is | means )/, "$1, which appears " + times + " in the Qur'an,$2");
-    var intro = el("p", "ia-intro"); intro.appendChild(document.createTextNode(introTxt)); box.appendChild(intro);
-    var ul = el("ul", "ia-themes");
-    (d.themes || []).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
-    box.appendChild(ul);
+    // the opening paragraph + ways it is used now sit in the #insp-root box above, always visible (user, 18 Dec 2026)
     // bold white title, then the count, then how to use it (user, 16 Dec 2026)
     var hd = el("h3", "ia-title", "The Qur'anic ayahs of "); hd.appendChild(el("span", "ia-nowrap", B[cur] ? B[cur].tr : "this Name"));
     hd.appendChild(document.createTextNode(" ")); hd.appendChild(el("span", "ia-title-ar", d.root)); box.appendChild(hd);

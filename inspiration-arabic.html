@@ -96,6 +96,8 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ayt[open]>summary::after{content:'−'}
 .ayt>summary{background:#fff;color:#111;border-radius:13px}.ayt[open]>summary{border-radius:13px 13px 0 0}.ayt>summary::after{background:#111;color:#fff}   /* white bar, black text (17 Dec 2026) */
 #aytb{padding:0 16px 14px}
+.ayt{border-color:#1f6b45}.ayt>summary{background:#14532d;color:#fff}.ayt>summary:hover{background:#18643a}.ayt>summary::after{background:#fff;color:#14532d}   /* dark green bar, white writing (18 Dec 2026) */
+.aybox{margin-top:18px;padding:12px 16px 8px;border:1px solid rgba(244,213,141,.35);border-radius:14px;background:rgba(0,0,0,.2)}.aybox[hidden]{display:none}   /* root paragraph, always visible (18 Dec 2026) */
 .ay-intro{margin:0 0 6px}
 .ay-themes{margin:0 0 6px;padding-inline-start:20px}.ay-themes li{margin-bottom:6px}.ay-themes b{color:var(--c);font-family:Tajawal,sans-serif}
 .ay-title{color:#fff;font:900 21px/1.5 Tajawal,sans-serif;margin:18px 0 4px}
@@ -168,6 +170,7 @@ canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
       </section>
       <div class="btns"><a class="btn w" id="print" href="#">🖨 اطبع الشهادة (PDF بالإنجليزية)</a>
         <button class="btn g" id="copy" type="button">انسخ رابط هذا الاسم</button></div>
+      <section class="aybox" id="aybox" hidden aria-label="جذر هذا الاسم في القرآن"></section>
       <details class="ayt" id="ayt" hidden><summary>📖 كل الآيات التي ورد فيها جذر هذا الاسم</summary><div id="aytb"></div></details>
       <p class="small">friendofallah.com</p>
     </article>
@@ -225,12 +228,21 @@ function show(i) {
 const ROOTS = {};   // not used any more: each badge has its root in b.rt (16 Dec 2026)
 const RC = {};
 const ayN = n => n === 1 ? 'الآية' : n === 2 ? 'الآيتين' : AD(n) + (n <= 10 ? ' آيات' : ' آية');
-function paintAyat(b) { const rt = b.rt || ''; const box = $('ayt'); box.hidden = !rt; box.open = false; box.dataset.rt = rt; $('aytb').innerHTML = ''; }
+function paintAyat(b) { const rt = b.rt || ''; const box = $('ayt'); box.hidden = !rt; box.open = false; box.dataset.rt = rt; $('aytb').innerHTML = '';
+  // the root's opening paragraph + ways it is used, in a box that needs no tap (user, 18 Dec 2026)
+  $('aybox').innerHTML = ''; $('aybox').hidden = true; if (!rt) return;
+  loadRoot(rt).then(r => { if (box.dataset.rt === rt) fillRootBox(r[0], r[1]); }).catch(() => {}); }
+async function loadRoot(rt) { if (!RC[rt]) RC[rt] = await Promise.all([fetch('/js/roots/' + rt + '.json').then(r => r.json()), fetch('/js/roots/' + rt + '-ar.json').then(r => r.json())]); return RC[rt]; }
+function fillRootBox(d, A) {
+  const times = d.n === 1 ? 'مرة واحدة' : d.n === 2 ? 'مرتين' : AD(d.n) + (d.n % 100 >= 3 && d.n % 100 <= 10 ? ' مرات' : ' مرة');
+  const introTxt = (A.intro || '').replace(/^(يدور الجذر «[^»]+»)/, '$1، الذي ورد في القرآن ' + times + '،');
+  $('aybox').innerHTML = '<p class="ay-intro">' + esc(introTxt) + '</p><ul class="ay-themes">' + (A.themes || []).map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
+  $('aybox').hidden = false; }
 $('ayt').addEventListener('toggle', async () => {
   const box = $('ayt'), rt = box.dataset.rt; if (!box.open || !rt || $('aytb').childElementCount) return;
   $('aytb').innerHTML = '<p class="ay-load">جارٍ التحميل…</p>';
   try {
-    if (!RC[rt]) RC[rt] = await Promise.all([fetch('/js/roots/' + rt + '.json').then(r => r.json()), fetch('/js/roots/' + rt + '-ar.json').then(r => r.json())]);
+    await loadRoot(rt);
     if (box.dataset.rt === rt) fillAyat(RC[rt][0], RC[rt][1]);
   } catch (e) { $('aytb').innerHTML = '<p class="ay-load">تعذّر التحميل، أغلق القائمة وافتحها مرة أخرى.</p>'; }
 });
@@ -245,10 +257,8 @@ document.addEventListener('click', e => { const b = e.target.closest('.ay-copy')
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, () => { old(); done(); }); else { old(); done(); } });
 
 function fillAyat(d, A) {
-  const times = d.n === 1 ? 'مرة واحدة' : d.n === 2 ? 'مرتين' : AD(d.n) + (d.n % 100 >= 3 && d.n % 100 <= 10 ? ' مرات' : ' مرة');
-  const introTxt = (A.intro || '').replace(/^(يدور الجذر «[^»]+»)/, '$1، الذي ورد في القرآن ' + times + '،');   // count in the opening sentence (17 Dec 2026)
   AYSN = A.sn || {}; d.forms.forEach(f => f.v.forEach(v => { AYV[v.k] = v; }));
-  let h = '<p class="ay-intro">' + esc(introTxt) + '</p><ul class="ay-themes">' + (A.themes || []).map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
+  let h = '';   // the opening paragraph + ways now sit in #aybox above (18 Dec 2026)
   h += '<h3 class="ay-title">آيات القرآن من جذر اسم «' + esc(B[cur].ar) + '» <span class="ay-root">' + esc(d.root) + '</span></h3>';
   h += '<p class="ay-count">ورد هذا الجذر <b>' + AD(d.n) + '</b> مرة في القرآن. الكلمة المشتقة منه مكتوبة باللون الأبيض.</p>';
   h += '<p class="ay-tip">👇 <b>اضغط على أي سطر لفتحه</b>، ثم اضغط على الآية لقراءتها كاملة.</p>';
