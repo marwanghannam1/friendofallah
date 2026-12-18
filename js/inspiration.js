@@ -96,28 +96,17 @@
     paintAyahs(b);
     try { history.replaceState(null, "", "#" + b.id); } catch (e) {}
   }
-  // Every ayah with this Name's root letters, from corpus.quran.com, loaded when the twisty opens (user, 16 Dec 2026)
+  // The root in the Qur'an: one green box, always open (user, 18 Dec 2026): opening paragraph, the main ways it is used,
+  // the ayahs title + tip, then each way with its ayah lines. Only the single ayahs open when tapped.
   var ROOTC = {}, ay = $("insp-ayahs");
   function paintAyahs(b) {
-    ay.open = false; $("insp-ayahs-body").innerHTML = ""; ay.hidden = !b.rt;
-    ay.setAttribute("data-rt", b.rt || "");
-    if (b.rt) $("insp-ayahs-sum").textContent = "📖 Every ayah in the Qur'an with the root of " + b.tr;
-    // the root's opening paragraph (letters, times in the Qur'an, ways it is used) shown in a box, no tap needed (user, 18 Dec 2026)
-    var rb = $("insp-root"); rb.innerHTML = ""; rb.hidden = true;
-    var rt = b.rt; if (!rt) return;
-    var put = function (d) { if (ay.getAttribute("data-rt") === rt) fillRoot(d); };
-    if (ROOTC[rt]) return put(ROOTC[rt]);
-    fetch("/js/roots/" + rt + ".json").then(function (r) { return r.json(); }).then(function (d) { ROOTC[rt] = d; put(d); }).catch(function () {});
-  }
-  function fillRoot(d) {
-    var rb = $("insp-root"); rb.innerHTML = "";
-    var times = d.n === 1 ? "once" : d.n === 2 ? "twice" : d.n + " times";
-    var p = document.createElement("p"); p.className = "ia-intro";
-    p.textContent = (d.intro || "").replace(/^(The root [^A-Za-z]+?)( is | means )/, "$1, which appears " + times + " in the Qur'an,$2");
-    rb.appendChild(p);
-    var ul = document.createElement("ul"); ul.className = "ia-themes";
-    (d.themes || []).forEach(function (x) { var li = document.createElement("li"), bb = document.createElement("b"); bb.textContent = x[0]; li.appendChild(bb); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
-    rb.appendChild(ul); rb.hidden = false;
+    var rt = b.rt || ""; ay.setAttribute("data-rt", rt); ay.hidden = !rt; $("insp-ayahs-body").innerHTML = "";
+    if (!rt) return;
+    $("insp-ayahs-h").textContent = "📖 The root of " + b.tr + " in the Qur'an";
+    if (ROOTC[rt]) return fillAyahs(ROOTC[rt]);
+    $("insp-ayahs-body").textContent = "Loading…";
+    fetch("/js/roots/" + rt + ".json").then(function (r) { return r.json(); }).then(function (d) { ROOTC[rt] = d; if (ay.getAttribute("data-rt") === rt) fillAyahs(d); })
+      .catch(function () { if (ay.getAttribute("data-rt") === rt) $("insp-ayahs-body").textContent = "Couldn't load the ayahs. Check your connection and try again."; });
   }
   // copy text to the clipboard, with a fallback for older phones (17 Dec 2026)
   function iaCopy(txt, done) {
@@ -132,20 +121,25 @@
   function fillAyahs(d) {
     var box = $("insp-ayahs-body"); box.innerHTML = "";
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-    // the opening paragraph + ways it is used now sit in the #insp-root box above, always visible (user, 18 Dec 2026)
+    // opening paragraph with the root letters and how many times it appears (user, 17-18 Dec 2026), then the main ways it is used
+    var times = d.n === 1 ? "once" : d.n === 2 ? "twice" : d.n + " times";
+    box.appendChild(el("p", "ia-intro", (d.intro || "").replace(/^(The root [^A-Za-z]+?)( is | means )/, "$1, which appears " + times + " in the Qur'an,$2")));
+    var ul = el("ul", "ia-themes");
+    (d.themes || []).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
+    box.appendChild(ul);
     // bold white title, then the count, then how to use it (user, 16 Dec 2026)
     var hd = el("h3", "ia-title", "The Qur'anic ayahs of "); hd.appendChild(el("span", "ia-nowrap", B[cur] ? B[cur].tr : "this Name"));
     hd.appendChild(document.createTextNode(" ")); hd.appendChild(el("span", "ia-title-ar", d.root)); box.appendChild(hd);
     var cnt = el("p", "ia-count"); cnt.innerHTML = "The root appears <b>" + d.n + "</b> times. The word from this root is shown in white.";
     box.appendChild(cnt);
-    var tip = el("p", "ia-tip"); tip.innerHTML = "👇 <b>Tap any line below to open it</b>, then tap an ayah to read it in full.";
+    var tip = el("p", "ia-tip"); tip.innerHTML = "👇 <b>Tap any ayah below</b> to read it in full.";
     box.appendChild(tip);
     // one twisty per way the word is used, then one line per ayah, then the full ayah
     d.forms.forEach(function (f) {
-      var fd = el("details", "ia-form"), fs = el("summary");
+      var fd = el("section", "ia-form"), fs = el("div", "ia-fhead");
       // one line: title + (tap to see the ayahs); then the reflection with the word form in brackets (user, 16 Dec 2026)
       var t1 = el("span", "ia-fl", f.l || (f.m ? f.m.charAt(0).toUpperCase() + f.m.slice(1) : f.f));
-      t1.appendChild(document.createTextNode(" ")); t1.appendChild(el("span", "ia-hint", "(tap to see " + (f.v.length === 1 ? "the ayah" : f.v.length + " ayahs") + ")"));
+      t1.appendChild(document.createTextNode(" ")); t1.appendChild(el("span", "ia-fn", f.v.length === 1 ? "1 ayah" : f.v.length + " ayahs"));
       fs.appendChild(t1);
       var gram = f.f.replace(/\s*\((form [IVX]+)\)/, " $1") + " · " + f.x;
       var t4 = el("span", "ia-fr");
@@ -179,14 +173,6 @@
     });
     box.appendChild(el("p", "ia-src", "Root list from corpus.quran.com. Translation: " + d.tr + "."));
   }
-  ay.addEventListener("toggle", function () {
-    var rt = ay.getAttribute("data-rt");
-    if (!ay.open || !rt || $("insp-ayahs-body").childNodes.length) return;
-    if (ROOTC[rt]) return fillAyahs(ROOTC[rt]);
-    $("insp-ayahs-body").textContent = "Loading…";
-    fetch("/js/roots/" + rt + ".json").then(function (r) { return r.json(); }).then(function (d) { ROOTC[rt] = d; if (ay.getAttribute("data-rt") === rt) fillAyahs(d); })
-      .catch(function () { $("insp-ayahs-body").textContent = "Couldn't load the ayahs. Check your connection and try again."; });
-  });
   function langLinks(s) {   // the same sheet in Arabic, Urdu and Bangla
     var sp = document.createElement("span"); sp.className = "it-langs";
     [["English", s.u]].concat(s.tl || []).forEach(function (x) {   // English first, so every language is a clear button

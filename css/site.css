@@ -764,10 +764,16 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .insp-ayahs[open] > summary { border-radius: 15px 15px 0 0; border-bottom: 0; margin-bottom: 4px; }
 .insp-ayahs > summary:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
 
-/* 18 Dec 2026 (user): the root paragraph sits in its own box (no tap needed); the ayahs twisty bar is dark green with white writing */
-.insp-root { margin: 18px 0 0; padding: 4px 16px 8px; border: 1px solid rgba(244,213,141,.35); border-radius: 16px; background: rgba(0,0,0,.2); text-align: left; }
-.insp-root[hidden] { display: none; }
-.insp-root .ia-intro { color: var(--parchment); font-size: .95rem; line-height: 1.55; }
-.insp-ayahs { border-color: #1f6b45; }
-.insp-ayahs > summary { background: #14532d; color: #fff; }
-.insp-ayahs > summary:hover { background: #18643a; }
+/* 18 Dec 2026 (user): the root in the Qur'an is one dark green box, always open; only the single ayahs open when tapped */
+.insp-ayahs { --c: #f4d58d; margin: 18px 0 0; padding: 4px 16px 6px; border: 1px solid #2a7a52; border-radius: 16px; background: #14532d; color: #fff; text-align: left; }
+.insp-ayahs[hidden] { display: none; }
+.insp-ayahs .ia-h { color: #fff; font-size: 1.15rem; font-weight: 900; margin: 14px 0 6px; line-height: 1.35; }
+.insp-ayahs .ia-intro, .insp-ayahs .ia-themes, .insp-ayahs .ia-en, .insp-ayahs .ia-fr, .insp-ayahs .ia-item summary { color: #fff; }
+.insp-ayahs .ia-count, .insp-ayahs .ia-src, .insp-ayahs .ia-hint { color: #d6eadd; }
+.insp-ayahs .ia-intro { font-size: .95rem; line-height: 1.55; }
+.insp-ayahs .ia-tip { background: rgba(255,255,255,.08); border-color: rgba(244,213,141,.75); color: #fff; }
+.ia-form { border-top: 1px solid rgba(244,213,141,.3); padding-top: 4px; }
+.ia-fhead { padding: 12px 0 6px; }
+.ia-form .ia-fl::before { content: none; }
+.ia-form .ia-fn { font-size: .75rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.12); padding: 1px 9px; white-space: nowrap; }
+.insp-ayahs .ia-item { border-top-color: rgba(255,255,255,.14); }
