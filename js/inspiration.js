@@ -97,7 +97,7 @@
     try { history.replaceState(null, "", "#" + b.id); } catch (e) {}
   }
   // The root in the Qur'an: one green box, always open (user, 18 Dec 2026): opening paragraph, the main ways it is used,
-  // the ayahs title + tip, then each way with its ayah lines. Only the single ayahs open when tapped.
+  // the ayahs title + tip, then each way as a twisty holding its ayah lines (18 Dec 2026); each ayah opens when tapped.
   var ROOTC = {}, ay = $("insp-ayahs");
   function paintAyahs(b) {
     var rt = b.rt || ""; ay.setAttribute("data-rt", rt); ay.hidden = !rt; $("insp-ayahs-body").innerHTML = "";
@@ -132,21 +132,23 @@
     hd.appendChild(document.createTextNode(" ")); hd.appendChild(el("span", "ia-title-ar", d.root)); box.appendChild(hd);
     var cnt = el("p", "ia-count"); cnt.innerHTML = "The root appears <b>" + d.n + "</b> times. The word from this root is shown in white.";
     box.appendChild(cnt);
-    var tip = el("p", "ia-tip"); tip.innerHTML = "👇 <b>Tap any ayah below</b> to read it in full.";
+    var tip = el("p", "ia-tip"); tip.innerHTML = "👇 <b>Tap any heading below</b> to see its ayahs, then tap an ayah to read it in full.";
     box.appendChild(tip);
     // one twisty per way the word is used, then one line per ayah, then the full ayah
     d.forms.forEach(function (f) {
-      var fd = el("section", "ia-form"), fs = el("div", "ia-fhead");
+      // each way is a twisty: the ayah examples stay hidden until it is tapped (user, 18 Dec 2026)
+      var fd = el("details", "ia-form"), fs = el("summary", "ia-fhead");
       // one line: title + (tap to see the ayahs); then the reflection with the word form in brackets (user, 16 Dec 2026)
       var t1 = el("span", "ia-fl", f.l || (f.m ? f.m.charAt(0).toUpperCase() + f.m.slice(1) : f.f));
       t1.appendChild(document.createTextNode(" ")); t1.appendChild(el("span", "ia-fn", f.v.length === 1 ? "1 ayah" : f.v.length + " ayahs"));
+      t1.appendChild(document.createTextNode(" ")); t1.appendChild(el("span", "ia-hint", f.v.length === 1 ? "(tap to see the ayah)" : "(tap to see the ayahs)"));
       fs.appendChild(t1);
       var gram = f.f.replace(/\s*\((form [IVX]+)\)/, " $1") + " · " + f.x;
       var t4 = el("span", "ia-fr");
       if (f.r) { t4.appendChild(el("b", null, "🌱 In your life: ")); t4.appendChild(document.createTextNode(f.r + " ")); }
       t4.appendChild(el("small", "ia-fg", "(" + gram + ")"));
-      fs.appendChild(t4);
-      fd.appendChild(fs);
+      // only the heading shows outside the twisty; "In your life" and the ayahs sit inside it (user, 18 Dec 2026)
+      fd.appendChild(fs); fd.appendChild(t4);
       f.v.forEach(function (v) {
         var it = el("details", "ia-item"), sm = el("summary");
         // corpus.quran.com's own Arabic line for this ayah, root word in white (user, 16 Dec 2026)

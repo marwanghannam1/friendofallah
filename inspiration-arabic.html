@@ -101,8 +101,8 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ayh{margin:0;padding:14px 16px 6px;font:900 19px/1.45 Tajawal,sans-serif;color:#fff}
 .ayt .ay-intro,.ayt .ay-themes,.ayt .ay-fr,.ayt .ay-item>summary{color:#fff}.ayt .ay-count,.ayt .ay-src,.ayt .ay-hint{color:#d6eadd}
 .ayt .ay-tip{background:rgba(255,255,255,.08);border-color:rgba(244,213,141,.75);color:#fff}
-.ayt .ay-form{border-top:1px solid rgba(244,213,141,.3)}.ay-fhead{padding:12px 0 6px}.ay-form .ay-fl::before{content:none}
-.ay-fn{font:700 13px/1.6 Tajawal,sans-serif;color:#fff;background:rgba(255,255,255,.12);border-radius:99px;padding:0 9px;white-space:nowrap}
+.ayt .ay-form{border-top:1px solid rgba(244,213,141,.3)}.ay-form>summary.ay-fhead{padding:12px 0 6px}   /* each way is a twisty again (18 Dec 2026): keeps the ◂ / ▾ arrow */
+.ay-form>.ay-fr{display:block;margin:0 0 8px}.ay-fn{font:700 13px/1.6 Tajawal,sans-serif;color:#fff;background:rgba(255,255,255,.12);border-radius:99px;padding:0 9px;white-space:nowrap}
 .ay-intro{margin:0 0 6px}
 .ay-themes{margin:0 0 6px;padding-inline-start:20px}.ay-themes li{margin-bottom:6px}.ay-themes b{color:var(--c);font-family:Tajawal,sans-serif}
 .ay-title{color:#fff;font:900 21px/1.5 Tajawal,sans-serif;margin:18px 0 4px}
@@ -255,12 +255,13 @@ function fillAyat(d, A) {
   let h = '<p class="ay-intro">' + esc(introTxt) + '</p><ul class="ay-themes">' + (A.themes || []).map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
   h += '<h3 class="ay-title">آيات القرآن من جذر اسم «' + esc(B[cur].ar) + '» <span class="ay-root">' + esc(d.root) + '</span></h3>';
   h += '<p class="ay-count">ورد هذا الجذر <b>' + AD(d.n) + '</b> مرة في القرآن. الكلمة المشتقة منه مكتوبة باللون الأبيض.</p>';
-  h += '<p class="ay-tip">👇 <b>اضغط على أي آية أدناه</b> لقراءتها كاملة.</p>';
-  h += d.forms.map((f, i) => '<section class="ay-form"><div class="ay-fhead"><span class="ay-fl">' + esc((A.labels || [])[i] || (A.gram || [])[i] || '') + ' <span class="ay-fn">' + (f.v.length === 1 ? 'آية واحدة' : f.v.length === 2 ? 'آيتان' : AD(f.v.length) + (f.v.length <= 10 ? ' آيات' : ' آية')) + '</span></span>' +
-    '<span class="ay-fr">' + ((A.reflect || [])[i] ? '<b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' ' : '') + '<small class="ay-fg">(' + esc((A.gram || [])[i] || '') + ')</small></span></div>' +
+  h += '<p class="ay-tip">👇 <b>اضغط على أي عنوان أدناه</b> لرؤية آياته، ثم اضغط على الآية لقراءتها كاملة.</p>';
+  // each way is a twisty: the ayah examples stay hidden until it is tapped (user, 18 Dec 2026)
+  h += d.forms.map((f, i) => '<details class="ay-form"><summary class="ay-fhead"><span class="ay-fl">' + esc((A.labels || [])[i] || (A.gram || [])[i] || '') + ' <span class="ay-fn">' + (f.v.length === 1 ? 'آية واحدة' : f.v.length === 2 ? 'آيتان' : AD(f.v.length) + (f.v.length <= 10 ? ' آيات' : ' آية')) + '</span> <span class="ay-hint">(اضغط لرؤية ' + ayN(f.v.length) + ')</span></span></summary>' +
+    '<span class="ay-fr">' + ((A.reflect || [])[i] ? '<b>🌱 في حياتك: </b>' + esc(A.reflect[i]) + ' ' : '') + '<small class="ay-fg">(' + esc((A.gram || [])[i] || '') + ')</small></span>' +   // only the heading outside the twisty (18 Dec 2026)
     f.v.map(v => { const [s, a] = v.k.split(':'), hs = new Set(v.h);
       return '<details class="ay-item"><summary><span class="ay-txt"><span class="ay-meta"><span class="ay-ref">' + esc(A.sn[s] || s) + ' ' + AD(a) + '</span> <span class="ay-hint">(اضغط لرؤية الآية)</span></span><span class="ay-sum">' + (v.a || []).map(g => g[1] ? '<span class="ay-hl">' + esc(g[0]) + '</span>' : esc(g[0])).join(' ') + '</span></span></summary>' +
-        '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p><button type="button" class="ay-copy" data-k="' + esc(v.k) + '" aria-label="نسخ الآية بالعربية والإنجليزية"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1\"/></svg><span>نسخ الآية</span></button></details>'; }).join('') + '</section>').join('');
+        '<p class="ay-ar">' + v.w.map((w, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(w) + '</span>' : esc(w)).join(' ') + ' ﴿' + AD(a) + '﴾</p><button type="button" class="ay-copy" data-k="' + esc(v.k) + '" aria-label="نسخ الآية بالعربية والإنجليزية"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1\"/></svg><span>نسخ الآية</span></button></details>'; }).join('') + '</details>').join('');
   h += '<p class="ay-src">قائمة مواضع الجذر من corpus.quran.com، ونص الآيات من Quran.com.</p>';
   $('aytb').innerHTML = h;
 }

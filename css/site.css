@@ -774,6 +774,7 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .insp-ayahs .ia-tip { background: rgba(255,255,255,.08); border-color: rgba(244,213,141,.75); color: #fff; }
 .ia-form { border-top: 1px solid rgba(244,213,141,.3); padding-top: 4px; }
 .ia-fhead { padding: 12px 0 6px; }
-.ia-form .ia-fl::before { content: none; }
+.ia-form > summary.ia-fhead { padding: 12px 0 6px; }   /* each way is a twisty again (18 Dec 2026): keeps the ▸ / ▾ arrow */
 .ia-form .ia-fn { font-size: .75rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.12); padding: 1px 9px; white-space: nowrap; }
 .insp-ayahs .ia-item { border-top-color: rgba(255,255,255,.14); }
+.ia-form > .ia-fr { margin: 0 0 8px; }   /* "In your life" now inside each twisty (18 Dec 2026) */
