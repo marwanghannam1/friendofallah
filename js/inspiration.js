@@ -147,8 +147,8 @@
       var t4 = el("span", "ia-fr");
       if (f.r) { t4.appendChild(el("b", null, "🌱 In your life: ")); t4.appendChild(document.createTextNode(f.r + " ")); }
       t4.appendChild(el("small", "ia-fg", "(" + gram + ")"));
-      // only the heading shows outside the twisty; "In your life" and the ayahs sit inside it (user, 18 Dec 2026)
-      fd.appendChild(fs); fd.appendChild(t4);
+      // the heading and "In your life" show without tapping; only the ayahs sit inside the twisty (user, 18 Dec 2026)
+      fs.appendChild(t4); fd.appendChild(fs);
       f.v.forEach(function (v) {
         var it = el("details", "ia-item"), sm = el("summary");
         // corpus.quran.com's own Arabic line for this ayah, root word in white (user, 16 Dec 2026)
