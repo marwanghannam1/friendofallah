@@ -778,3 +778,20 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .ia-form .ia-fn { font-size: .75rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.12); padding: 1px 9px; white-space: nowrap; }
 .insp-ayahs .ia-item { border-top-color: rgba(255,255,255,.14); }
 .ia-form > .ia-fr { margin: 0 0 8px; }   /* "In your life" now inside each twisty (18 Dec 2026) */
+
+/* example ayah beside each point in "What to do, as written in the sheets" (19 Dec 2026) */
+.insp-task .it-row { display: flex; align-items: center; gap: 8px; }
+.insp-task .it-row b { flex: 1; min-width: 0; margin: 0; }
+.it-ayb { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--c);
+  background: transparent; color: var(--c); font: inherit; font-weight: 700; font-size: .8rem; cursor: pointer; white-space: nowrap; }
+.it-ayb.open { background: var(--c); color: #1a1410; }
+.it-ayb .it-car { display: inline-block; transition: transform .15s; }
+.it-ayb.open .it-car { transform: rotate(90deg); }
+.it-ayb:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+.it-ay { margin: 8px 0 6px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.25); }
+.it-ay[hidden] { display: none; }
+.insp-task .it-ay .it-ay-ar { font-family: var(--font-arabic); color: var(--gold); font-size: 1.35rem; line-height: 2; text-align: right; margin: 0 0 6px; }
+.insp-task .it-ay .it-ay-en { margin: 0 0 4px; color: var(--parchment); }
+.insp-task .it-ay .it-ay-ref { margin: 0; color: var(--mist); font-size: .8rem; }
+.it-ay .ia-copy { margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) { .it-ayb .it-car { transition: none; } }
