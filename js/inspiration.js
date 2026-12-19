@@ -170,9 +170,12 @@
     });
     box.appendChild(ul);
     // bold white title, then the count, then how to use it (user, 16 Dec 2026)
-    var hd = el("h3", "ia-title", "The Qur'anic ayahs of "); hd.appendChild(el("span", "ia-nowrap", B[cur] ? B[cur].tr : "this Name"));
+    var hd = el("h3", "ia-title", "Every ayah with the root of "); hd.appendChild(el("span", "ia-nowrap", B[cur] ? B[cur].tr : "this Name"));
     hd.appendChild(document.createTextNode(" ")); hd.appendChild(el("span", "ia-title-ar", d.root)); box.appendChild(hd);
-    var cnt = el("p", "ia-count"); cnt.innerHTML = "The root appears <b>" + d.n + "</b> times. The word from this root is shown in white.";
+    var cnt = el("p", "ia-count"); var nA = {}; d.forms.forEach(function (f) { f.v.forEach(function (v) { nA[v.k] = 1; }); }); nA = Object.keys(nA).length;
+    // make clear this is the full list, not a selection (user, 19 Dec 2026)
+    cnt.innerHTML = "<b>This is the complete list, not a selection:</b> " + (d.n === 1 ? "the only time" : "all <b>" + d.n + "</b> times") + " this root appears in the Qur'an" +
+      (nA !== d.n ? " (in " + nA + " ayah" + (nA === 1 ? "" : "s") + ")" : "") + (d.forms.length > 1 ? ", grouped by word form" : "") + ". The word from this root is shown in white.";
     box.appendChild(cnt);
     var tip = el("p", "ia-tip"); tip.innerHTML = "👇 <b>Tap any heading below</b> to see its ayahs, then tap an ayah to read it in full.";
     box.appendChild(tip);
