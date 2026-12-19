@@ -64,16 +64,15 @@
       li.appendChild(a); li.appendChild(langLinks(s)); ul.appendChild(li);
     });
     var box = $("insp-tasks"); box.innerHTML = "";   // one box per sheet, worded exactly as on the sheet
-    PL.forEach(function (s, si) {
+    PL.forEach(function (s) {
       var d = document.createElement("section"); d.className = "insp-task st-" + s.s;
       var hd = document.createElement("header");
       hd.innerHTML = '<span class="it-stage"></span><span class="it-kick"></span><h4></h4>';
       hd.querySelector(".it-stage").textContent = s.st; hd.querySelector(".it-kick").textContent = s.k; hd.querySelector("h4").textContent = s.h;
       d.appendChild(hd);
-      s.t.forEach(function (t, ti) {
-        var w = document.createElement("div"); w.className = "it-item"; w.dataset.pt = si + "-" + ti;
-        var row = document.createElement("div"); row.className = "it-row";   // label + example-ayah button on one line
-        var lab = document.createElement("b"); lab.textContent = t[0]; row.appendChild(lab); w.appendChild(row);
+      s.t.forEach(function (t) {
+        var w = document.createElement("div"); w.className = "it-item";
+        var lab = document.createElement("b"); lab.textContent = t[0]; w.appendChild(lab);
         t[1].forEach(function (line) { var p = document.createElement("p"); p.textContent = line; w.appendChild(p); });
         d.appendChild(w);
       });
@@ -88,7 +87,6 @@
       a.textContent = "Open this sheet (page " + s.pg + ")"; d.appendChild(a); d.appendChild(langLinks(s));
       box.appendChild(d);
     });
-    paintPointAyahs(b.nk, box);
     document.querySelector(".insp-tasks-h").hidden = !PL.length; $("insp-tasks-note").hidden = !PL.length;
     text("insp-e", b.e); text("insp-r", b.r); $("insp-quote").hidden = !b.e;
     text("insp-ea", b.ea); $("insp-ea").hidden = !b.ea;   // the Arabic of the ayah or hadith
@@ -110,36 +108,29 @@
     fetch("/js/roots/" + rt + ".json").then(function (r) { return r.json(); }).then(function (d) { ROOTC[rt] = d; if (ay.getAttribute("data-rt") === rt) fillAyahs(d); })
       .catch(function () { if (ay.getAttribute("data-rt") === rt) $("insp-ayahs-body").textContent = "Couldn't load the ayahs. Check your connection and try again."; });
   }
-  // one example ayah per point in "What to do, as written in the sheets" (user, 19 Dec 2026)
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  var PTA = {};
-  function paintPointAyahs(nk, box) {
-    var go = function (D) {
-      if (!D || box.dataset.nk !== String(nk)) return;
-      box.querySelectorAll(".it-item[data-pt]").forEach(function (w) {
-        var v = D[w.dataset.pt]; if (!v || w.querySelector(".it-ayb")) return;
-        var btn = el("button", "it-ayb"); btn.type = "button"; btn.setAttribute("aria-expanded", "false");
-        btn.innerHTML = '<span aria-hidden="true">📖</span> Example ayah <span class="it-car" aria-hidden="true">▸</span>';
-        var pan = el("div", "it-ay"); pan.hidden = true;
-        var ar = el("p", "it-ay-ar"); ar.lang = "ar"; ar.dir = "rtl";
-        v.w.forEach(function (x, i) { ar.appendChild(el("span", v.h.indexOf(i + 1) >= 0 ? "ia-hl" : "", x)); ar.appendChild(document.createTextNode(" ")); });
-        pan.appendChild(ar); pan.appendChild(el("p", "it-ay-en", v.t));
-        pan.appendChild(el("p", "it-ay-ref", "Qur'an " + v.k + " · Saheeh International"));
+  // a small inline button for one ayah; tapping opens the ayah (Arabic, English, copy) under its bullet (19 Dec 2026)
+  function themePill(v, pans) {
+    var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    var b = el("button", "ia-tp"); b.type = "button"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Show ayah " + v.k);
+    b.innerHTML = '<span class="ia-tp-k"></span><span class="ia-tp-c" aria-hidden="true">\u25B8</span>'; b.firstChild.textContent = v.k;
+    var pan = null;
+    b.addEventListener("click", function () {
+      if (!pan) {
+        pan = el("div", "ia-tpan");
+        var ar = el("p", "ia-tpan-ar"); ar.lang = "ar"; ar.dir = "rtl";
+        v.w.forEach(function (w, i) { ar.appendChild(el("span", v.h.indexOf(i + 1) >= 0 ? "ia-hl" : "", w)); ar.appendChild(document.createTextNode(" ")); });
+        pan.appendChild(ar); pan.appendChild(el("p", "ia-tpan-en", v.t)); pan.appendChild(el("p", "ia-tpan-ref", "Qur'an " + v.k + " \u00B7 Saheeh International"));
         var cp = el("button", "ia-copy"); cp.type = "button"; cp.setAttribute("aria-label", "Copy ayah " + v.k + " in Arabic and English");
         cp.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy ayah</span>';
         cp.addEventListener("click", function () {
-          var txt = v.w.join(" ") + " \uFD3F" + v.k.split(":")[1] + "\uFD3E\n" + v.t + "\n(Qur'an " + v.k + ", Saheeh International)";
-          iaCopy(txt, function () { var s = cp.querySelector("span"); s.textContent = "Copied \u2713"; cp.classList.add("ok");
-            setTimeout(function () { s.textContent = "Copy ayah"; cp.classList.remove("ok"); }, 2000); });
+          var c = v.w.join(" ") + " \uFD3F" + v.k.split(":")[1] + "\uFD3E\n" + v.t + "\n(Qur'an " + v.k + ", Saheeh International)";
+          iaCopy(c, function () { var s = cp.querySelector("span"); s.textContent = "Copied \u2713"; cp.classList.add("ok"); setTimeout(function () { s.textContent = "Copy ayah"; cp.classList.remove("ok"); }, 2000); });
         });
-        pan.appendChild(cp);
-        btn.addEventListener("click", function () { var o = pan.hidden; pan.hidden = !o; btn.setAttribute("aria-expanded", String(o)); btn.classList.toggle("open", o); });
-        w.querySelector(".it-row").appendChild(btn); w.querySelector(".it-row").after(pan);
-      });
-    };
-    box.dataset.nk = String(nk);
-    if (PTA[nk] !== undefined) return go(PTA[nk]);
-    fetch("/js/point-ayahs/" + nk + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (D) { PTA[nk] = D; go(D); }).catch(function () {});
+        pan.appendChild(cp); pan.hidden = true; pans.appendChild(pan);
+      }
+      var o = pan.hidden; pan.hidden = !o; b.setAttribute("aria-expanded", String(o)); b.classList.toggle("open", o);
+    });
+    return b;
   }
   // copy text to the clipboard, with a fallback for older phones (17 Dec 2026)
   function iaCopy(txt, done) {
@@ -153,11 +144,30 @@
 
   function fillAyahs(d) {
     var box = $("insp-ayahs-body"); box.innerHTML = "";
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     // opening paragraph with the root letters and how many times it appears (user, 17-18 Dec 2026), then the main ways it is used
     var times = d.n === 1 ? "once" : d.n === 2 ? "twice" : d.n + " times";
     box.appendChild(el("p", "ia-intro", (d.intro || "").replace(/^(The root [^A-Za-z]+?)( is | means )/, "$1, which appears " + times + " in the Qur'an,$2")));
     var ul = el("ul", "ia-themes");
-    (d.themes || []).forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": " + x[1])); ul.appendChild(li); });
+    var VK = {}; d.forms.forEach(function (f) { f.v.forEach(function (v) { VK[v.k] = v; }); });
+    // each bullet: its ayahs as small buttons inside the text, on the same line; the ayah opens under the bullet (user, 19 Dec 2026)
+    (d.themes || []).forEach(function (x, i) {
+      var li = el("li"), txt = el("span"), pans = el("div", "ia-tpans"), refs = (d.tk || [])[i] || [];
+      li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(": "));
+      var s = x[1], marks = [];   // [position, key, replace length]
+      refs.forEach(function (r) {
+        if (r[1] === "ref") { var m = new RegExp("(^|[^\\d:])" + r[0].replace(":", "\\:") + "(?![\\d:])").exec(s); if (m) { var p0 = m.index + m[1].length, ln = r[0].length; if (s.charAt(p0 - 1) === "(" && s.charAt(p0 + ln) === ")") { p0--; ln += 2; } marks.push([p0, r[0], ln]); return; } }
+        if (r[1] === "quote" && r[2]) { var q = s.indexOf(r[2]); if (q >= 0) { var e = q + r[2].length; if (/['"\u201d\u2019]/.test(s.charAt(e))) e++; marks.push([e, r[0], 0]); return; } }
+        marks.push([s.length, r[0], 0]);
+      });
+      marks.sort(function (a, b) { return a[0] - b[0]; });
+      var at = 0;
+      marks.forEach(function (m) {
+        txt.appendChild(document.createTextNode(s.slice(at, m[0]) + (m[2] ? "" : " "))); at = m[0] + m[2];
+        txt.appendChild(themePill(VK[m[1]], pans));
+      });
+      txt.appendChild(document.createTextNode(s.slice(at))); li.appendChild(txt); li.appendChild(pans); ul.appendChild(li);
+    });
     box.appendChild(ul);
     // bold white title, then the count, then how to use it (user, 16 Dec 2026)
     var hd = el("h3", "ia-title", "The Qur'anic ayahs of "); hd.appendChild(el("span", "ia-nowrap", B[cur] ? B[cur].tr : "this Name"));

@@ -779,19 +779,17 @@ button.icount:focus-visible { outline: 3px solid var(--gold); outline-offset: 2p
 .insp-ayahs .ia-item { border-top-color: rgba(255,255,255,.14); }
 .ia-form > .ia-fr { margin: 0 0 8px; }   /* "In your life" now inside each twisty (18 Dec 2026) */
 
-/* example ayah beside each point in "What to do, as written in the sheets" (19 Dec 2026) */
-.insp-task .it-row { display: flex; align-items: center; gap: 8px; }
-.insp-task .it-row b { flex: 1; min-width: 0; margin: 0; }
-.it-ayb { flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--c);
-  background: transparent; color: var(--c); font: inherit; font-weight: 700; font-size: .8rem; cursor: pointer; white-space: nowrap; }
-.it-ayb.open { background: var(--c); color: #1a1410; }
-.it-ayb .it-car { display: inline-block; transition: transform .15s; }
-.it-ayb.open .it-car { transform: rotate(90deg); }
-.it-ayb:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
-.it-ay { margin: 8px 0 6px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.25); }
-.it-ay[hidden] { display: none; }
-.insp-task .it-ay .it-ay-ar { font-family: var(--font-arabic); color: var(--gold); font-size: 1.35rem; line-height: 2; text-align: right; margin: 0 0 6px; }
-.insp-task .it-ay .it-ay-en { margin: 0 0 4px; color: var(--parchment); }
-.insp-task .it-ay .it-ay-ref { margin: 0; color: var(--mist); font-size: .8rem; }
-.it-ay .ia-copy { margin: 8px 0 0; }
-@media (prefers-reduced-motion: reduce) { .it-ayb .it-car { transition: none; } }
+/* example ayahs inside each "main way" bullet: small buttons on the same line, the ayah opens under the bullet (19 Dec 2026) */
+.ia-tp { display: inline-flex; align-items: center; gap: 3px; vertical-align: baseline; margin: 0 1px; padding: 1px 8px; min-height: 26px; border-radius: 999px;
+  border: 1.5px solid var(--c, #f4d58d); background: transparent; color: var(--c, #f4d58d); font: inherit; font-size: .8rem; font-weight: 800; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+.ia-tp.open { background: var(--c, #f4d58d); color: #14301f; }
+.ia-tp .ia-tp-c { display: inline-block; font-size: .7rem; transition: transform .15s; }
+.ia-tp.open .ia-tp-c { transform: rotate(90deg); }
+.ia-tp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ia-tpan { margin: 8px 0 4px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.28); }
+.ia-tpan[hidden] { display: none; }
+.ia-tpan .ia-tpan-ar { font-family: var(--font-arabic); color: var(--gold); font-size: 1.3rem; line-height: 2; text-align: right; margin: 0 0 6px; }
+.ia-tpan .ia-tpan-en { margin: 0 0 4px; color: #fff; font-size: .92rem; line-height: 1.55; }
+.ia-tpan .ia-tpan-ref { margin: 0; color: #d6eadd; font-size: .78rem; }
+.ia-tpan .ia-copy { margin: 8px 0 0; min-height: 40px; }
+@media (prefers-reduced-motion: reduce) { .ia-tp .ia-tp-c { transition: none; } }

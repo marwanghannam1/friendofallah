@@ -68,7 +68,6 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .stg{display:inline-block;background:var(--c);color:#1c1411;font:800 13px/1.6 Tajawal,sans-serif;border-radius:99px;padding:1px 10px;margin-inline-end:8px}
 .kk{font:800 14px/1.4 Tajawal,sans-serif;color:var(--c)}
 .task h3{font:700 20px/1.5 'Noto Naskh Arabic',serif;margin:6px 0 0}
-.it-row{display:flex;align-items:center;gap:8px}.it-row b{flex:1;min-width:0}.it-ayb{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--c);font:700 14px Tajawal,sans-serif;cursor:pointer;white-space:nowrap}.it-ayb.open{background:var(--c);color:#1a1410}.it-ayb .it-car{display:inline-block;transition:transform .15s}.it-ayb.open .it-car{transform:rotate(-90deg)}.it-ayb:focus-visible{outline:2px solid var(--c);outline-offset:3px}.it-ay{margin:8px 0 6px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.25)}.it-ay[hidden]{display:none}.it-ay .it-ay-ar{font:400 22px/2 Amiri,serif;color:var(--gold);margin:0 0 4px}.it-ay .it-ay-ref{margin:0;color:var(--mist);font-size:15px}.it-ay .ay-copy{margin:8px 0 0}
 .it{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 .it b{display:block;color:var(--c);font:800 15px/1.5 Tajawal,sans-serif}
 .it p{margin:0 0 6px}
@@ -105,6 +104,7 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ayt .ay-form{border-top:1px solid rgba(244,213,141,.3)}.ay-form>summary.ay-fhead{padding:12px 0 6px}   /* each way is a twisty again (18 Dec 2026): keeps the ◂ / ▾ arrow */
 .ay-form>.ay-fr{display:block;margin:0 0 8px}.ay-fn{font:700 13px/1.6 Tajawal,sans-serif;color:#fff;background:rgba(255,255,255,.12);border-radius:99px;padding:0 9px;white-space:nowrap}
 .ay-intro{margin:0 0 6px}
+.ia-tp{display:inline-flex;align-items:center;gap:3px;vertical-align:baseline;margin:0 1px;padding:1px 8px;min-height:26px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--c);font:800 14px/1.2 Tajawal,sans-serif;cursor:pointer;white-space:nowrap}.ia-tp.open{background:var(--c);color:#14301f}.ia-tp .ia-tp-c{display:inline-block;font-size:11px;transition:transform .15s}.ia-tp.open .ia-tp-c{transform:rotate(-90deg)}.ia-tp:focus-visible{outline:2px solid #fff;outline-offset:2px}.ia-tpan{margin:8px 0 4px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.28)}.ia-tpan[hidden]{display:none}.ia-tpan .ia-tpan-ar{font:400 22px/2 Amiri,serif;color:var(--gold);margin:0 0 4px}.ia-tpan .ia-tpan-ref{margin:0;color:#d6eadd;font-size:15px}.ia-tpan .ay-copy{margin:8px 0 0}
 .ay-themes{margin:0 0 6px;padding-inline-start:20px}.ay-themes li{margin-bottom:6px}.ay-themes b{color:var(--c);font-family:Tajawal,sans-serif}
 .ay-title{color:#fff;font:900 21px/1.5 Tajawal,sans-serif;margin:18px 0 4px}
 .ay-root{font-family:Amiri,serif;color:var(--gold);font-weight:700;white-space:nowrap}
@@ -220,11 +220,10 @@ function show(i) {
   $('waysh').textContent = b.ar === 'الذكر' ? 'خمس طرق لذكر الله اليوم' : 'خمس طرق لتعكس اسم «' + b.ar + '» اليوم';
   $('wol').innerHTML = W.map((w, k) => '<li><span class="area a' + k + '">' + esc(w[0]) + '</span><p>' + esc(w[1]) + '</p></li>').join('');
   $('ways').hidden = !W.length;
-  $('tasks').innerHTML = N.map((s, si) => '<section class="task" data-sk="' + esc(s.sk) + '"><span class="stg">' + esc(s.st) + '</span><span class="kk">' + esc(s.k) + '</span><h3>' + esc(s.h) + '</h3>' +
-    s.t.map((t, ti) => '<div class="it" data-pt="' + si + '-' + ti + '"><div class="it-row"><b>' + esc(t[0]) + '</b></div>' + t[1].map(l => '<p>' + esc(l) + '</p>').join('') + '</div>').join('') +
+  $('tasks').innerHTML = N.map(s => '<section class="task" data-sk="' + esc(s.sk) + '"><span class="stg">' + esc(s.st) + '</span><span class="kk">' + esc(s.k) + '</span><h3>' + esc(s.h) + '</h3>' +
+    s.t.map(t => '<div class="it"><b>' + esc(t[0]) + '</b>' + t[1].map(l => '<p>' + esc(l) + '</p>').join('') + '</div>').join('') +
     (s.w ? '<div class="why"><b>كيف يعكس هذا اسم «' + esc(b.ar) + '»</b><p>' + esc(s.w) + '</p>' + (s.q ? '<p class="q">«' + esc(s.q) + '»</p>' : '') + '</div>' : '') +
     '<div class="langs"><a class="main" href="' + esc(s.u) + '">افتح الورقة بالعربية (صفحة ' + AD(s.pg) + ')</a>' + s.tl.map(x => '<a href="' + esc(x[1]) + '">' + esc(x[0]) + '</a>').join('') + '</div></section>').join('');
-  paintPts(b.nk);
   $('print').href = b.p;
   paintAyat(b);
   paintTick();
@@ -250,29 +249,28 @@ document.addEventListener('click', e => { const b = e.target.closest('.ay-copy')
   const old = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, () => { old(); done(); }); else { old(); done(); } });
 
-// one example ayah per point in the sheet tasks (19 Dec 2026)
-const PTA = {};
-function paintPts(nk) {
-  const box = $('tasks'); box.dataset.nk = nk;
-  const go = D => { if (!D || box.dataset.nk !== String(nk)) return;
-    box.querySelectorAll('.it[data-pt]').forEach(w => { const v = D[w.dataset.pt]; if (!v || w.querySelector('.it-ayb')) return;
-      AYV[v.k] = v; const s = v.k.split(':'); AYSN[s[0]] = AYSN[s[0]] || v.s; const hs = new Set(v.h);
-      const row = w.querySelector('.it-row');
-      row.insertAdjacentHTML('beforeend', '<button type="button" class="it-ayb" aria-expanded="false"><span aria-hidden="true">📖</span> مثال من القرآن <span class="it-car" aria-hidden="true">◂</span></button>');
-      row.insertAdjacentHTML('afterend', '<div class="it-ay" hidden><p class="it-ay-ar">' + v.w.map((x, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(x) + '</span>' : esc(x)).join(' ') + ' ﴿' + AD(+s[1]) + '﴾</p>' +
-        '<p class="it-ay-ref">سورة ' + esc(v.s) + ': ' + AD(+s[1]) + '</p><button type="button" class="ay-copy" data-k="' + esc(v.k) + '" aria-label="نسخ الآية بالعربية والإنجليزية"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>نسخ الآية</span></button></div>');
-      const btn = row.querySelector('.it-ayb'), pan = row.nextElementSibling;
-      btn.addEventListener('click', () => { const o = pan.hidden; pan.hidden = !o; btn.setAttribute('aria-expanded', String(o)); btn.classList.toggle('open', o); });
-    }); };
-  if (nk in PTA) return go(PTA[nk]);
-  fetch('/js/point-ayahs/' + nk + '.json').then(r => r.ok ? r.json() : null).then(D => { PTA[nk] = D; go(D); }).catch(() => {});
+// each bullet: its ayahs as small buttons inside the text, on the same line; the ayah opens under the bullet (19 Dec 2026)
+const ARDIG = s => String(s).replace(/\d/g, c => '٠١٢٣٤٥٦٧٨٩'[c]);
+function themeLiAr(t, refs) {
+  let s = esc(t[1]), tail = '';
+  refs.forEach(r => { const k = r[0], ak = ARDIG(k), pill = '<button type="button" class="ia-tp" data-k="' + esc(k) + '" aria-expanded="false" aria-label="عرض الآية ' + ak + '"><span>' + ak + '</span><span class="ia-tp-c" aria-hidden="true">◂</span></button>';
+    if (s.includes('(' + ak + ')')) s = s.replace('(' + ak + ')', pill); else if (s.includes(ak)) s = s.replace(ak, pill); else tail += ' ' + pill; });
+  return '<li><b>' + esc(t[0]) + '</b>: <span>' + s + tail + '</span><div class="ia-tpans"></div></li>';
 }
+document.addEventListener('click', e => { const b = e.target.closest('.ia-tp'); if (!b) return;
+  const li = b.closest('li'), k = b.dataset.k, v = AYV[k]; if (!v) return;
+  let pan = li.querySelector('.ia-tpan[data-k="' + k + '"]');
+  if (!pan) { const s = k.split(':'), hs = new Set(v.h);
+    li.querySelector('.ia-tpans').insertAdjacentHTML('beforeend', '<div class="ia-tpan" data-k="' + esc(k) + '" hidden><p class="ia-tpan-ar">' + v.w.map((x, j) => hs.has(j + 1) ? '<span class="ay-hl">' + esc(x) + '</span>' : esc(x)).join(' ') + ' ﴿' + AD(+s[1]) + '﴾</p>' +
+      '<p class="ia-tpan-ref">' + (AYSN[s[0]] ? 'سورة ' + esc(AYSN[s[0]]) + ': ' : '') + AD(+s[1]) + '</p><button type="button" class="ay-copy" data-k="' + esc(k) + '" aria-label="نسخ الآية بالعربية والإنجليزية"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>نسخ الآية</span></button></div>');
+    pan = li.querySelector('.ia-tpan[data-k="' + k + '"]'); }
+  const o = pan.hidden; pan.hidden = !o; b.setAttribute('aria-expanded', String(o)); b.classList.toggle('open', o); });
 
 function fillAyat(d, A) {
-  Object.assign(AYSN, A.sn || {}); d.forms.forEach(f => f.v.forEach(v => { AYV[v.k] = v; }));
+  AYSN = A.sn || {}; d.forms.forEach(f => f.v.forEach(v => { AYV[v.k] = v; }));
   const times = d.n === 1 ? 'مرة واحدة' : d.n === 2 ? 'مرتين' : AD(d.n) + (d.n % 100 >= 3 && d.n % 100 <= 10 ? ' مرات' : ' مرة');
   const introTxt = (A.intro || '').replace(/^(يدور الجذر «[^»]+»)/, '$1، الذي ورد في القرآن ' + times + '،');   // count in the opening sentence (17 Dec 2026)
-  let h = '<p class="ay-intro">' + esc(introTxt) + '</p><ul class="ay-themes">' + (A.themes || []).map(t => '<li><b>' + esc(t[0]) + '</b>: ' + esc(t[1]) + '</li>').join('') + '</ul>';
+  let h = '<p class="ay-intro">' + esc(introTxt) + '</p><ul class="ay-themes">' + (A.themes || []).map((t, i) => themeLiAr(t, (d.tk || [])[i] || [])).join('') + '</ul>';
   h += '<h3 class="ay-title">آيات القرآن من جذر اسم «' + esc(B[cur].ar) + '» <span class="ay-root">' + esc(d.root) + '</span></h3>';
   h += '<p class="ay-count">ورد هذا الجذر <b>' + AD(d.n) + '</b> مرة في القرآن. الكلمة المشتقة منه مكتوبة باللون الأبيض.</p>';
   h += '<p class="ay-tip">👇 <b>اضغط على أي عنوان أدناه</b> لرؤية آياته، ثم اضغط على الآية لقراءتها كاملة.</p>';
