@@ -162,7 +162,7 @@ canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
     <article class="card" id="card" aria-live="polite">
       <div class="tick"><button class="tb" id="tick" type="button" role="checkbox" aria-checked="false" aria-label="تأمّلتُ هذا الاسم يومًا كاملًا">✓</button>
         <span class="tl">تأمّلتُه يومًا كاملًا</span>
-        <button class="cnt" id="cnt" type="button" aria-label="الأسماء التي تأمّلتها">‹ <b id="n">٠</b>/١٣٤</button></div>
+        <button class="cnt" id="cnt" type="button" aria-label="الأسماء التي تأمّلتها">‹ <b id="n">٠</b>/<span class="tot">١٤٨</span></button></div>
       <div class="badge" id="badge"></div>
       <h1 id="ar"></h1>
       <p class="mean" id="mean"></p>
@@ -185,7 +185,7 @@ canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
   <section class="list" id="list" hidden>
     <button class="btn g back" type="button">→ العودة إلى الإلهام</button>
     <h2>الأسماء التي تأمّلتها</h2>
-    <p class="c"><b id="ln2">0</b> من ١٣٤ اسمًا تأمّلتها يومًا كاملًا</p>
+    <p class="c"><b id="ln2">0</b> من <span class="tot">١٤٨</span> اسمًا تأمّلتها يومًا كاملًا</p>
     <p class="empty" id="empty">لم تضع علامة على أي اسم بعد. عُد إلى صفحة الإلهام، وضع علامة على المربع فوق الاسم بعد أن تتأمّله يومًا كاملًا.</p>
     <div id="rows"></div>
     <button class="btn g back" type="button">→ العودة إلى الإلهام</button>
@@ -355,7 +355,7 @@ function route() {
   if (i >= 0) { closeList(i); if (!$('list').hidden) return; show(i); } else if (cur < 0) show(pick());
 }
 fetch('/js/inspiration-arabic.json').then(r => r.json()).then(j => {
-  D = j; B = j.badges; const ids = new Set(B.map(b => b.id)); done = new Set(load().filter(x => ids.has(x)));
+  D = j; B = j.badges; document.querySelectorAll('.tot').forEach(s => s.textContent = AD(B.length));   // total follows the data (20 Dec 2026) const ids = new Set(B.map(b => b.id)); done = new Set(load().filter(x => ids.has(x)));
   $('load').hidden = true; $('main').hidden = false; buildAll(); route();
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== (B[cur] || {}).id && h !== 'reflected') route(); });
 }).catch(() => { $('load').textContent = 'تعذّر تحميل البيانات. أعد تحميل الصفحة.'; });
