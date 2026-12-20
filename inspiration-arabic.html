@@ -26,7 +26,7 @@ body{margin:0;background:radial-gradient(ellipse 120% 60% at 50% 0,#3a2a20 0,#1c
 .brand{display:inline-flex;align-items:center;gap:10px;font:800 15px/1.4 Tajawal,sans-serif;color:var(--mist)}
 .brand{text-decoration:none}.en{display:inline-flex;align-items:center;min-height:32px;margin-inline-start:10px;padding:0 12px;border:1px solid var(--line);border-radius:99px;color:var(--mist);text-decoration:none;font:700 13px/1 Tajawal,sans-serif}
 .brand i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff2d2,#e9bf62 45%,#9b6a24)}
-.go{display:block;width:min(100%,360px);margin:12px auto 0;min-height:56px;border:0;border-radius:999px;cursor:pointer;
+.go{display:block;width:min(100%,360px);margin:6px auto 18px;min-height:56px;border:0;border-radius:999px;cursor:pointer;
   font:800 19px/1 Tajawal,sans-serif;color:#2a1a0e;background:linear-gradient(135deg,#fff3c4,#e9bf62 45%,#c8913a);
   box-shadow:0 12px 32px -10px rgba(233,191,98,.6),inset 0 1px 0 rgba(255,255,255,.6)}
 .go:disabled{opacity:.85}
@@ -157,8 +157,7 @@ canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="brand" href="/"><i></i>صديق الله · الإلهام اليومي</a> <a class="en" href="/inspiration" lang="en">English</a>
-    <button class="go" id="go" type="button">✨ اضغط لتستلهم</button></header>
+  <header class="top"><a class="brand" href="/"><i></i>صديق الله · الإلهام اليومي</a> <a class="en" href="/inspiration" lang="en">English</a></header>
   <p class="load" id="load">جارٍ التحميل…</p>
   <main id="main" hidden>
     <article class="card" id="card" aria-live="polite">
@@ -169,6 +168,7 @@ canvas.cf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
       <h1 id="ar"></h1>
       <p class="mean" id="mean"></p>
       <p class="ln" id="ln"></p>
+      <button class="go" id="go" type="button" style="width:100%;max-width:400px;font-size:clamp(15px,3.9vw,19px);white-space:nowrap;padding:0 10px">✨ اضغط لاسم جديد من أسماء الله</button>
       <blockquote class="quote" id="quote"><p class="qar" id="qar"></p><p class="qr" id="qr"></p></blockquote>
       <section class="ways" id="ways"><h2 id="waysh"></h2><ol id="wol"></ol></section>
       <section class="sheets">

@@ -802,3 +802,6 @@ a.bopen:focus-visible { outline: 2px solid var(--c, #f4d58d); outline-offset: 3p
 .bg-title.bg-extra, .ian-group.ian-extra { color: var(--ember); font-size: clamp(1.45rem, 1.2rem + 1.2vw, 1.9rem); font-weight: 800; line-height: 1.25; margin-top: 30px; }
 .bg-title.bg-extra span { display: block; font-size: .95rem; margin-top: 4px; }
 .x-note { color: var(--parchment); opacity: .85; font-size: .95rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
+.insp-go-wrap { text-align: center; margin: 4px 0 18px; }
+.insp-go-wrap .btn.insp-go { margin: 0 auto; }
+.insp-go-wrap .btn.insp-go { width: min(100%, 380px); padding-left: 12px; padding-right: 12px; font-size: clamp(.95rem, .7rem + 1.3vw, 1.15rem); white-space: nowrap; }
