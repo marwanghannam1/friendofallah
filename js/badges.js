@@ -135,12 +135,7 @@
     eb.textContent = on ? "✓ Achieved · tap to undo" : "I've achieved this badge";
     eb.classList.toggle("on", on);
   }
-  cards.forEach(function (card) {
-    card.querySelector(".bopen").addEventListener("click", function () {
-      fill(B[+card.dataset.id]);
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    });
-  });
+  // each card is now a link to the Name on /inspiration (user, 20 Dec 2026), so it no longer opens the pop-up
   dlg.querySelector(".bd-earn").addEventListener("click", function () {
     toggle(cur); fill(cur);
   });
