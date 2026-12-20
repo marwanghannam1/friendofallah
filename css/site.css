@@ -806,3 +806,8 @@ a.bopen:focus-visible { outline: 2px solid var(--c, #f4d58d); outline-offset: 3p
 .insp-go-wrap .btn.insp-go { margin: 0 auto; }
 .insp-go-wrap .btn.insp-go { width: min(100%, 380px); padding-left: 12px; padding-right: 12px; font-size: clamp(.95rem, .7rem + 1.3vw, 1.15rem); white-space: nowrap; }
 .insp-top .insp-go-wrap { margin: 12px 0 6px; }
+/* Inspiration: no coloured line on top of the card, and the card (with "Reflected for a day") starts right under the banner (user, 20 Dec 2026) */
+.insp-hero { padding: 0 !important; margin: 0; min-height: 0; }
+.insp { padding-top: 8px; }
+.insp-card { border-top: 1px solid var(--dusk-3); padding-top: 12px; }
+@media (min-width: 40rem) { .insp-card { padding-top: 16px; } }
