@@ -39,7 +39,7 @@
     $("insp-badge").innerHTML = svg(b);
     text("insp-ar", b.ar); text("insp-tr", b.tr); text("insp-en", b.en);
     // one coloured label for every stage this Name appears in: body, mind, heart, nafs (user, 26 Nov 2026)
-    var LBL = { body: "Body", mind: "Mind", heart: "Heart", nafs: "Nafs", steps: "3 simple steps", khalwa: "Khalwa" };
+    var LBL = { body: "Body", mind: "Mind", heart: "Heart", nafs: "Nafs", steps: "3 simple steps", khalwa: "In-person gathering" };
     var seen = [], chips = $("insp-chips"); chips.innerHTML = "";
     ((window.INSP_PL || [])[b.nk] || []).forEach(function (s) { if (seen.indexOf(s.s) < 0) seen.push(s.s); });
     if (seen.indexOf(b.sk) < 0) seen.push(b.sk);
@@ -57,7 +57,7 @@
     $("insp-ways-box").hidden = !WY.length;
     var PL = (window.INSP_PL || [])[b.nk] || [];
     var ul = $("insp-sheets"); ul.innerHTML = "";   // every sheet that has this Name: body, mind, heart, nafs
-    if (b.sk === "khalwa") { var kl = document.createElement("li"); kl.textContent = "Day 40 · The Khalwa retreat"; ul.appendChild(kl); }
+    if (b.sk === "khalwa") { var kl = document.createElement("li"); kl.textContent = "Day 40 · The in-person gathering"; ul.appendChild(kl); }
     PL.forEach(function (s) {
       var li = document.createElement("li"), a = document.createElement("a");
       a.href = s.u; a.target = "_blank"; a.rel = "noopener"; a.textContent = s.l;

@@ -142,6 +142,8 @@ h1{font:700 clamp(40px,10vw,56px)/1.35 Amiri,serif;color:var(--gold);text-align:
 .ian-stage[data-sk=body]{--c:var(--body)}.ian-stage[data-sk=mind]{--c:var(--mind)}.ian-stage[data-sk=heart]{--c:var(--heart)}.ian-stage[data-sk=nafs]{--c:var(--nafs)}.ian-stage[data-sk=steps]{--c:var(--steps)}
 .ian-head{color:var(--c);font:800 20px/1.4 Tajawal,sans-serif;margin:14px 0 4px}.ian-head span{color:var(--mist);font-size:.7em;margin-inline-start:6px;white-space:nowrap;display:inline-block}
 .ian-group{color:var(--ink);font:700 15px/1.5 Tajawal,sans-serif;margin:12px 0 8px}
+.x-note{font:400 15px/1.8 Tajawal,sans-serif;color:var(--ink);opacity:.85;margin:0 0 12px;max-width:62ch}
+.ian-group.ian-extra{color:#f2a65a;font:800 26px/1.35 Tajawal,sans-serif;margin-top:26px}
 .ian-chips{display:flex;flex-wrap:wrap;gap:8px}
 .ian-chip{min-height:44px;padding:4px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:rgba(0,0,0,.2);color:var(--c);font:700 22px/1.4 Amiri,serif;cursor:pointer}
 .ian-chip:focus-visible{outline:2px solid var(--c);outline-offset:2px}
@@ -286,7 +288,7 @@ function fillAyat(d, A) {
   $('aytb').innerHTML = h;
 }
 // every Name as a button, grouped by stage and group as on the English page (16 Dec 2026)
-const STG = [['steps', 'الخطوات الثلاث البسيطة', 'كل يوم'], ['body', 'المرحلة ١: الجسد', 'الأيام ١–٧'], ['mind', 'المرحلة ٢: العقل', 'الأيام ٨–١٣'], ['heart', 'المرحلة ٣: القلب', 'الأيام ١٤–٣١'], ['nafs', 'المرحلة ٤: النفس', 'الأيام ٣٢–٣٩'], ['khalwa', 'اليوم ٤٠: الخلوة', 'اليوم الأخير']];
+const STG = [['steps', 'الخطوات الثلاث البسيطة', 'كل يوم'], ['body', 'المرحلة ١: الجسد', 'الأيام ١–٧'], ['mind', 'المرحلة ٢: العقل', 'الأيام ٨–١٣'], ['heart', 'المرحلة ٣: القلب', 'الأيام ١٤–٣١'], ['nafs', 'المرحلة ٤: النفس', 'الأيام ٣٢–٣٩'], ['khalwa', 'اليوم ٤٠: اللقاء الحضوري', 'اليوم الأخير']];
 function buildAll() {
   $('iansum').textContent = 'تصفّح جميع الأسماء (' + AD(B.length) + ') حسب المرحلة';
   let h = '';
@@ -294,7 +296,7 @@ function buildAll() {
     const idx = B.map((b, i) => i).filter(i => B[i].sk === sk); if (!idx.length) return;
     h += '<section class="ian-stage" data-sk="' + sk + '"><h3 class="ian-head">' + esc(name) + ' <span>(' + esc(days) + '، ' + AD(idx.length) + ' ' + (idx.length <= 10 && idx.length >= 3 ? 'أسماء' : 'اسمًا') + ')</span></h3>';
     let g = null;
-    idx.forEach(i => { if (B[i].g !== g) { if (g !== null) h += '</div>'; g = B[i].g; h += '<h4 class="ian-group">' + esc(g || '') + '</h4><div class="ian-chips">'; }
+    idx.forEach(i => { if (B[i].g !== g) { if (g !== null) h += '</div>'; g = B[i].g; h += '<h4 class="ian-group' + (g === 'أسماء أخرى من القرآن والسنة' ? ' ian-extra' : '') + '">' + esc(g || '') + '</h4>' + (g === 'أسماء أخرى من القرآن والسنة' ? '<p class="x-note">هذه أسماء لله تعالى وردت في القرآن الكريم والسنة الصحيحة، لكنها لم ترد في الحديث الذي سرد الأسماء التسعة والتسعين (جامع الترمذي ٣٥٠٧). وقد ذكرها العلماء ضمن أسماء الله الحسنى، ومنهم الشيخ ابن عثيمين في «القواعد المثلى».</p>' : '') + '<div class="ian-chips">'; }
       h += '<button type="button" class="ian-chip" data-i="' + i + '">' + esc(B[i].ar) + '</button>'; });
     h += '</div></section>';
   });
